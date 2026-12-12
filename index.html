@@ -322,6 +322,17 @@ table.rk td{vertical-align:middle}td.okc{color:var(--ok);font-weight:800}
 /* metas */
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .mbox{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:#fafbfd}
+.mt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.mt-ch{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #dbe3f3;background:#fff;color:#2a3553;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.mt-ch small{background:#eef3fd;color:#5d6884;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700}
+.mt-ch.tem{border-style:dashed}.mt-ch.tem::after{content:'';width:7px;height:7px;border-radius:50%;background:#1f8f3a}
+.mt-ch.on{background:#0a3fae;border-color:#0a3fae;color:#fff}.mt-ch.on small{background:rgba(255,255,255,.2);color:#fff}.mt-ch svg.i{width:14px;height:14px}
+.mt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1f8f3a;margin-right:3px}.tb.mt th{position:static!important}.mt-acts{gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mt-gh{display:flex;align-items:flex-start;gap:6px;margin-bottom:6px}.mt-gf{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.mt-tag{display:inline-flex;align-items:center;gap:4px;background:#eaf0fc;color:#0a2a78;border-radius:10px;padding:4px 6px 4px 10px;font-size:12.5px;font-weight:700}
+.mt-tag button{border:0;background:transparent;color:#7d89a6;cursor:pointer;font-size:11px;padding:2px 4px;border-radius:6px}.mt-tag button:hover{background:#d6e1f7;color:#c93434}
+.mt-add{max-width:170px;font-size:12.5px;padding:5px 8px}
+body[data-tema=escuro] .mt-ch{background:#121b2e;border-color:#2a3654;color:var(--tx)}body[data-tema=escuro] .mt-tag{background:#16233d;color:#cfe0ff}
 table.mt td,table.mt th{padding:5px 6px}table.mt tr.tt td{font-weight:800;background:#f4f6fa}
 .minp{width:76px;min-height:36px;padding:5px 8px;text-align:right;font-size:15px}
 .dotc{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
@@ -1155,7 +1166,15 @@ body:not([data-tema=escuro]) aside .as-user b{color:#141c33!important}
 .sl-ar{color:#b4bdd3;flex:none}.sl-b{flex:none}.sl-ok{flex:none;width:36px;height:36px;border-radius:12px;border:1.5px solid #cfe3d4;background:#f1f9f3;color:#1f8f3a;display:flex;align-items:center;justify-content:center;cursor:pointer}.sl-ok:hover{background:#1f8f3a;color:#fff}.sl-ok svg.i{width:17px;height:17px}.sl-x small{max-width:100%}.pa-tot{display:flex;align-items:baseline;gap:8px;margin:2px 0 14px}.pa-tot b{font-size:30px;font-weight:800;color:#0a2a78;letter-spacing:-.02em}.pa-tot span{color:#97a1b9;font-size:13px}body[data-tema=escuro] .pa-tot b{color:var(--tx)}.sl-ar svg.i{width:16px;height:16px}
 body[data-tema=escuro] .sl-x b{color:var(--tx)}body[data-tema=escuro] .sl-i:hover{background:#16213a}
 @media(max-width:699px){.sl{grid-template-columns:1fr;padding:0 4px 10px}}
-@media(max-width:699px){.sl-i{display:grid;grid-template-columns:42px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:center}.sl-av{grid-row:1/3;grid-column:1}.sl-x{grid-column:2;grid-row:1}.sl-i em{grid-column:2;grid-row:2;justify-self:start;font-size:11.5px;padding:4px 10px}.sl-ar{display:none}.sl-ok,.sl-b{grid-column:3;grid-row:1/3}.sl-x small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+/* 5.0.1: nada de nome cortado */
+.hb-cl{margin:0!important;padding-left:6px!important;padding-right:6px!important}
+.hb .lb{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25;overflow-wrap:anywhere}
+.sl-x small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35;overflow-wrap:anywhere}
+.sl-x b{overflow-wrap:anywhere}
+.c4-res span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}
+.ap-b{padding-left:4px!important;padding-right:4px!important}
+@media(max-width:699px){.htit b{white-space:normal!important;overflow:visible!important;font-size:14px!important;line-height:1.15}}
+@media(max-width:699px){.sl-i{display:grid;grid-template-columns:42px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:center}.sl-av{grid-row:1/3;grid-column:1}.sl-x{grid-column:2;grid-row:1}.sl-i em{grid-column:2;grid-row:2;justify-self:start;font-size:11.5px;padding:4px 10px}.sl-ar{display:none}.sl-ok,.sl-b{grid-column:3;grid-row:1/3}}
 </style>
 </head>
 <body>
@@ -1171,7 +1190,7 @@ body[data-tema=escuro] .sl-x b{color:var(--tx)}body[data-tema=escuro] .sl-i:hove
    o servidor (Google Apps Script) confirma o recebimento.
    Perfis: LANÇADOR (só lança) e ADMINISTRADOR (vê tudo).
    ===================================================================== */
-const APP_VERSION='5.0.0';
+const APP_VERSION='5.1.0';
 const TURNOS=['A','B','C','ADM'];
 const PERFIS=['LANÇADOR','ADMINISTRADOR'];
 
@@ -1598,6 +1617,9 @@ function minhasMetasHTML(){
 
 /* ------------------------------ Novidades (histórico de versões) ------------------------------ */
 const CHANGELOG=[
+ {v:'5.1.0',data:'2026-12-12',itens:[
+  ['target','Meta para várias funções juntas','Em Metas, marque as funções (ex.: Técnico e Técnica de Segurança) e crie uma meta só para elas. Dá para incluir ou tirar funções depois.'],
+  ['grid','Nomes sem corte','Nomes, locais e descrições aparecem inteiros nas listas, nas barras dos gráficos e na apresentação.']]},
  {v:'5.0.0',data:'2026-12-12',itens:[
   ['chart','Design novo, mais leve','Cartões claros com cantos suaves, faixa de destaque em cada painel, mini gráfico em cada indicador e logo azul no tema claro.'],
   ['target','Evolução do IPS','Linha suave com a meta de 95% e a média, etiqueta no pior resultado e rótulos sempre no tamanho certo, em qualquer tela.'],
@@ -1739,7 +1761,7 @@ const METAS_VAZIA=()=>({padrao:{sem:{},men:{}},funcoes:{},pessoas:{}});
 function metaDe(p){const M=S.metas||METAS_VAZIA();if(!p)return null;
  if(M.pessoas&&M.pessoas[p.matricula])return {...M.pessoas[p.matricula],origem:'Individual'};
  if((p.perfil||'LANÇADOR')==='ADMINISTRADOR'||p.matricula==='admin')return null;
- const f=M.funcoes&&M.funcoes[String(p.funcao||'').toUpperCase()];if(f)return {...f,origem:'Função'};
+ const fn=String(p.funcao||'').toUpperCase(),f=M.funcoes&&M.funcoes[fn];if(f)return {...f,origem:(M.grupos||[]).some(g=>g.length>1&&g.includes(fn))?'Grupo de funções':'Função'};
  return {...M.padrao,origem:'Padrão'};}
 const somaMeta=o=>TIPOS.reduce((a,t)=>a+(+(o||{})[t]||0),0);
 function semana(off=0){const d=new Date(),dw=(d.getDay()+6)%7,seg=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dw+7*off);return [isoD(seg),isoD(new Date(seg.getFullYear(),seg.getMonth(),seg.getDate()+6))];}
@@ -2564,8 +2586,14 @@ function vRanking(){
 /* ------------------------------ Metas (cadastro) ------------------------------ */
 function gradeMeta(g,k,o){return `<table class="tb mt"><tr><th>Documento</th><th class="n">Semanal</th><th class="n">Mensal</th></tr>${TIPOS_META.map(t=>`<tr><td><span class="dotc" style="background:${DOCS[t].hex}"></span>${DOCS[t].curto}</td>${['sem','men'].map(per=>`<td class="n"><input type="number" min="0" inputmode="numeric" class="minp" data-mg="${g}" data-mk="${h(k)}" data-mp="${per}" data-mt="${t}" value="${(o&&o[per]&&o[per][t])||''}" placeholder="0"></td>`).join('')}</tr>`).join('')}
  <tr class="tt"><td>Total</td><td class="n">${somaMeta(o&&o.sem)}</td><td class="n">${somaMeta(o&&o.men)}</td></tr></table>`;}
+function metasParaEdicao(M){const E=JSON.parse(JSON.stringify(M||METAS_VAZIA()));E.funcoes=E.funcoes||{};E.pessoas=E.pessoas||{};const usado=new Set();E.gr=[];
+ (E.grupos||[]).forEach(g=>{const fs=(g||[]).filter(f=>E.funcoes[f]&&!usado.has(f));if(!fs.length)return;fs.forEach(f=>usado.add(f));const o=E.funcoes[fs[0]];E.gr.push({f:fs,sem:{...(o.sem||{})},men:{...(o.men||{})}});});
+ Object.keys(E.funcoes).sort().forEach(f=>{if(!usado.has(f))E.gr.push({f:[f],sem:{...(E.funcoes[f].sem||{})},men:{...(E.funcoes[f].men||{})}});});return E;}
+function sincFuncoes(E){E.gr=(E.gr||[]).filter(g=>g&&g.f&&g.f.length);E.funcoes={};E.gr.forEach(g=>g.f.forEach(f=>{E.funcoes[f]={sem:{...g.sem},men:{...g.men}};}));E.grupos=E.gr.filter(g=>g.f.length>1).map(g=>g.f.slice());}
+const mtPes=f=>(S.cadastro||[]).filter(p=>p.ativo!==false&&String(p.funcao||'').toUpperCase()===f).length;
+function mtTira(E,f){E.gr.forEach(g=>{g.f=g.f.filter(x=>x!==f);});E.gr=E.gr.filter(g=>g.f.length);}
 function vMetas(){
- if(!S.metasEdit)S.metasEdit=JSON.parse(JSON.stringify(S.metas||METAS_VAZIA()));
+ if(!S.metasEdit)S.metasEdit=metasParaEdicao(S.metas);if(!S.metasEdit.gr)S.metasEdit=metasParaEdicao(S.metasEdit);sincFuncoes(S.metasEdit);S.mtSel=S.mtSel||[];
  const E=S.metasEdit,funcoes=[...new Set(S.cadastro.filter(p=>p.ativo!==false).map(p=>String(p.funcao||'').toUpperCase()).filter(Boolean))].sort();
  const pend=S.regs.some(r=>r.tipo==='METAS'&&r.status==='pendente');
  const quem=S.cadastro.filter(p=>p.ativo!==false).map(p=>{const m=(()=>{const bk=S.metas;S.metas=E;const x=metaDe(p);S.metas=bk;return x;})();return {p,m};});
@@ -2574,21 +2602,25 @@ function vMetas(){
  <div class="grid-p">
   <div class="card c4"><h2>${ic('users')} Meta padrão</h2><p class="muted" style="margin-top:-4px">Vale para todos os lançadores sem meta por função ou individual.</p>${gradeMeta('padrao','',E.padrao)}</div>
   <div class="card c8"><h2>${ic('wrench')} Metas por função</h2>
-   <div class="row" style="margin-bottom:12px"><select id="mtFunc" class="f1"><option value="">Adicionar função…</option>${funcoes.filter(f=>!E.funcoes[f]).map(f=>`<option>${h(f)}</option>`).join('')}</select><button class="btn sm" data-act="mt-add-f">${ic('plus')} Adicionar</button></div>
-   <div class="mgrid">${Object.keys(E.funcoes).sort().map(f=>`<div class="mbox"><div class="row" style="margin-bottom:6px"><b class="f1">${h(f)}</b><span class="tiny">${S.cadastro.filter(p=>p.ativo!==false&&String(p.funcao).toUpperCase()===f).length} pessoa(s)</span><button class="btn ghost sm" style="color:var(--err)" data-act="mt-rm" data-g="funcoes" data-k="${h(f)}">${ic('trash')}</button></div>${gradeMeta('funcoes',f,E.funcoes[f])}</div>`).join('')||'<div class="muted">Nenhuma meta por função. Ex.: Técnico de Segurança com mais IPS.</div>'}</div></div>
+   <p class="muted" style="margin-top:-4px">Marque uma ou mais funções e toque em <b>Criar meta</b>. As funções marcadas juntas recebem a mesma meta.</p>
+   <div class="mt-chips">${funcoes.map(f=>{const g=E.gr.findIndex(x=>x.f.includes(f)),on=S.mtSel.includes(f);return `<button class="mt-ch${on?' on':''}${g>=0?' tem':''}" data-act="mt-sel" data-f="${h(f)}" title="${g>=0?'Já tem meta: se criar de novo, ela sai da meta atual':'Sem meta por função'}">${on?ic('check'):''}${h(tc(f))}<small>${mtPes(f)}</small></button>`;}).join('')||'<span class="muted">Nenhuma função no cadastro.</span>'}</div>
+   <div class="row mt-acts"><button class="btn sm" data-act="mt-cria" ${S.mtSel.length?'':'disabled'}>${ic('plus')} ${S.mtSel.length?`Criar meta para ${S.mtSel.length} ${S.mtSel.length===1?'função':'funções'}`:'Criar meta (marque as funções)'}</button><button class="btn ghost sm" data-act="mt-sel-sem">Marcar as sem meta</button>${S.mtSel.length?`<button class="btn ghost sm" data-act="mt-sel-limpa">Limpar seleção</button>`:''}<span class="tiny f1" style="text-align:right">${S.mtSel.length?S.mtSel.reduce((a,f)=>a+mtPes(f),0)+' pessoa(s) marcada(s)':'<i class="mt-dot"></i> já tem meta · número = pessoas'}</span></div>
+   <div class="mgrid">${E.gr.map((g,i)=>`<div class="mbox"><div class="mt-gh"><div class="mt-gf">${g.f.map(f=>`<span class="mt-tag">${h(tc(f))}<button data-act="mt-gf-rm" data-i="${i}" data-f="${h(f)}" title="Tirar desta meta">✕</button></span>`).join('')}</div><button class="btn ghost sm" style="color:var(--err)" data-act="mt-rm" data-g="gr" data-k="${i}" title="Remover esta meta">${ic('trash')}</button></div>
+     <div class="row" style="gap:8px;margin:2px 0 8px"><span class="tiny f1">${g.f.reduce((a,f)=>a+mtPes(f),0)} pessoa(s)${g.f.length>1?' · '+g.f.length+' funções com a mesma meta':''}</span><select class="mt-add" data-gadd="${i}"><option value="">+ função</option>${funcoes.filter(f=>!g.f.includes(f)).map(f=>`<option value="${h(f)}">${h(tc(f))}</option>`).join('')}</select></div>
+     ${gradeMeta('gr',i,g)}</div>`).join('')||'<div class="muted">Nenhuma meta por função. Ex.: marque Técnico de Segurança e Técnica de Segurança e crie uma meta com mais IPS.</div>'}</div></div>
   <div class="card c12"><h2>${ic('user')} Metas individuais</h2>
    <div class="row" style="margin-bottom:12px"><select id="mtPes" class="f1"><option value="">Adicionar colaborador…</option>${S.cadastro.filter(p=>p.ativo!==false&&!E.pessoas[p.matricula]).map(p=>`<option value="${h(p.matricula)}">${h(p.nome)} – ${h(p.matricula)}</option>`).join('')}</select><button class="btn sm" data-act="mt-add-p">${ic('plus')} Adicionar</button></div>
    <div class="mgrid">${Object.keys(E.pessoas).map(m=>{const p=S.cadastro.find(x=>x.matricula===m)||{nome:m};return `<div class="mbox"><div class="row" style="margin-bottom:6px"><b class="f1">${h(p.nome)}</b><span class="tiny">${h(m)}</span><button class="btn ghost sm" style="color:var(--err)" data-act="mt-rm" data-g="pessoas" data-k="${h(m)}">${ic('trash')}</button></div>${gradeMeta('pessoas',m,E.pessoas[m])}</div>`;}).join('')||'<div class="muted">Nenhuma meta individual.</div>'}</div></div>
-  <div class="card c12 p0"><div class="ch-t" style="padding:14px 16px 0"><b>Quem recebe qual meta</b><span class="tiny">prévia com as alterações acima</span></div><div class="tbw"><table class="tb"><tr><th>Colaborador</th><th>Função</th><th>Turno</th><th>Origem</th><th class="n">Semanal</th><th class="n">Mensal</th></tr>
-   ${quem.map(({p,m})=>`<tr><td><b>${h(p.nome)}</b></td><td>${h(p.funcao)}</td><td>${h(p.turno)}</td><td>${m?h(m.origem):'<span class="tiny">sem meta</span>'}</td><td class="n">${m?somaMeta(m.sem):'—'}</td><td class="n">${m?somaMeta(m.men):'—'}</td></tr>`).join('')}</table></div></div></div>
+  <div class="card c12 p0"><div class="ch-t" style="padding:14px 16px 0"><b>Quem recebe qual meta</b><span class="tiny">prévia com as alterações acima</span></div>${CEL()?`<div style="padding:8px 8px 4px">${slL(quem.map(({p,m})=>`<div class="sl-i" style="cursor:default"><span class="sl-av">${iniciais(p.nome)}</span><div class="sl-x"><b>${h(nomeC(p.nome))}</b><small>${h(tc(p.funcao))} · Turno ${h(p.turno||'—')}</small><small>${m?h(m.origem):'sem meta'}</small></div><em style="background:${m?'#2552c0':'#97a1b9'}">${m?somaMeta(m.sem)+'/sem · '+somaMeta(m.men)+'/mês':'—'}</em></div>`),'Ninguém no cadastro')}</div></div></div>`:`<div class="tbw"><table class="tb"><tr><th>Colaborador</th><th>Função</th><th>Turno</th><th>Origem</th><th class="n">Semanal</th><th class="n">Mensal</th></tr>
+   ${quem.map(({p,m})=>`<tr><td><b>${h(p.nome)}</b></td><td>${h(p.funcao)}</td><td>${h(p.turno)}</td><td>${m?h(m.origem):'<span class="tiny">sem meta</span>'}</td><td class="n">${m?somaMeta(m.sem):'—'}</td><td class="n">${m?somaMeta(m.men):'—'}</td></tr>`).join('')}</table></div></div></div>`}
  <div class="barra-acoes"><button class="btn sec" data-act="mt-desfazer">Desfazer alterações</button><button class="btn vd" data-act="mt-salvar">${ic('save')} Salvar metas</button></div>`;}
 async function salvarMetas(){
- const E=S.metasEdit;const limpa=o=>{['sem','men'].forEach(p=>{o[p]=o[p]||{};TIPOS.forEach(t=>{const v=+o[p][t]||0;if(v)o[p][t]=v;else delete o[p][t];});});return o;};
+ sincFuncoes(S.metasEdit);const E=JSON.parse(JSON.stringify(S.metasEdit));delete E.gr;const limpa=o=>{['sem','men'].forEach(p=>{o[p]=o[p]||{};TIPOS.forEach(t=>{const v=+o[p][t]||0;if(v)o[p][t]=v;else delete o[p][t];});});return o;};
  limpa(E.padrao);Object.values(E.funcoes).forEach(limpa);Object.values(E.pessoas).forEach(limpa);E.atualizadoEm=Date.now();E.por=S.user.nome;
  const rec={id:uuid(),tipo:'METAS',status:'pendente',deviceId:S.deviceId,criadoEm:Date.now(),autor:{matricula:S.user.matricula,nome:S.user.nome,funcao:S.user.funcao,turno:S.user.turno},dados:E,resumo:'Atualização de metas',dataDoc:hoje(),auth:S.auth};
  const linha=(g,k,o)=>({'Atualizado em':new Date().toISOString(),'Por':S.user.nome,'Tipo de meta':g,'Função / Colaborador':k,...Object.fromEntries(TIPOS_META.flatMap(t=>[[`${DOCS[t].sigla} semanal`,(o.sem||{})[t]||0],[`${DOCS[t].sigla} mensal`,(o.men||{})[t]||0]]))});
- rec.planilhas={'Metas':[linha('Padrão','Todos',E.padrao),...Object.entries(E.funcoes).map(([f,o])=>linha('Função',f,o)),...Object.entries(E.pessoas).map(([m,o])=>linha('Individual',m,o))]};
- await novoRegistro(rec,'MET');await recarregarRegs();S.metas=JSON.parse(JSON.stringify(E));await setMeta('metas',S.metas);S.metasEdit=null;toast('Metas salvas','ok');render();sincronizar();}
+ rec.planilhas={'Metas':[linha('Padrão','Todos',E.padrao),...Object.entries(E.funcoes).map(([f,o])=>linha((E.grupos||[]).some(g=>g.includes(f))?'Grupo de funções':'Função',f,o)),...Object.entries(E.pessoas).map(([m,o])=>linha('Individual',m,o))]};
+ await novoRegistro(rec,'MET');await recarregarRegs();S.metas=JSON.parse(JSON.stringify(E));await setMeta('metas',S.metas);S.metasEdit=null;S.mtSel=[];toast('Metas salvas','ok');render();sincronizar();}
 
 /* ------------------------------ Pendências ------------------------------ */
 function montarPessoas(){
@@ -2917,7 +2949,12 @@ const ACOES={
  'imp-loc':()=>{S.impAlvo='loc';$('#filePlan').click();},
  'mt-add-f':()=>{const f=$('#mtFunc').value;if(!f)return;S.metasEdit.funcoes[f]=JSON.parse(JSON.stringify(S.metasEdit.padrao||{sem:{},men:{}}));render();},
  'mt-add-p':()=>{const m=$('#mtPes').value;if(!m)return;const p=S.cadastro.find(x=>x.matricula===m),b=metaDe(p)||{sem:{},men:{}};S.metasEdit.pessoas[m]={sem:{...b.sem},men:{...b.men}};render();},
- 'mt-rm':async el=>{if(!await confirmar('Remover esta meta?','Remover'))return;delete S.metasEdit[el.dataset.g][el.dataset.k];render();},
+ 'mt-rm':async el=>{if(!await confirmar('Remover esta meta?','Remover'))return;if(el.dataset.g==='gr')S.metasEdit.gr.splice(+el.dataset.k,1);else delete S.metasEdit[el.dataset.g][el.dataset.k];render();},
+ 'mt-sel':el=>{const f=el.dataset.f;S.mtSel=S.mtSel||[];S.mtSel=S.mtSel.includes(f)?S.mtSel.filter(x=>x!==f):[...S.mtSel,f];render();},
+ 'mt-sel-limpa':()=>{S.mtSel=[];render();},
+ 'mt-sel-sem':()=>{const E=S.metasEdit;S.mtSel=[...new Set(S.cadastro.filter(p=>p.ativo!==false).map(p=>String(p.funcao||'').toUpperCase()).filter(Boolean))].filter(f=>!E.gr.some(g=>g.f.includes(f)));if(!S.mtSel.length)toast('Todas as funções já têm meta','ok');render();},
+ 'mt-cria':()=>{const E=S.metasEdit,sel=(S.mtSel||[]).slice();if(!sel.length)return;const mov=sel.filter(f=>E.gr.some(g=>g.f.includes(f)));const base=E.gr.find(g=>g.f.includes(sel[0]))||E.padrao||{sem:{},men:{}};sel.forEach(f=>mtTira(E,f));E.gr.unshift({f:sel.sort(),sem:{...(base.sem||{})},men:{...(base.men||{})}});S.mtSel=[];render();toast(`Meta criada para ${sel.length} função(ões)${mov.length?' · '+mov.length+' saíram da meta anterior':''}. Preencha os números.`,'ok');},
+ 'mt-gf-rm':el=>{const E=S.metasEdit,g=E.gr[+el.dataset.i];if(!g)return;g.f=g.f.filter(x=>x!==el.dataset.f);E.gr=E.gr.filter(x=>x.f.length);render();},
  'mt-desfazer':()=>{S.metasEdit=null;render();},
  'mt-salvar':()=>salvarMetas(),
  'ass-limpar':el=>{const cv=document.querySelector(`canvas[data-ass="${el.dataset.k}"]`);if(cv)cv.getContext('2d').clearRect(0,0,cv.width,cv.height);S.form.dados[el.dataset.k]='';salvarRascunho();},
@@ -2957,6 +2994,7 @@ root.addEventListener('change',e=>{const t=e.target;if(t.dataset.li!==undefined)
  const f=e.target.dataset.f;if(!f)return;
  if(f==='dIni'||f==='dFim'){if(!e.target.value)return;const [a,b]=periodo();S.dIni=f==='dIni'?e.target.value:a;S.dFim=f==='dFim'?e.target.value:b;if(S.dIni>S.dFim)[S.dIni,S.dFim]=[S.dFim,S.dIni];S.per='custom';render();return;}
  if(e.target.tagName!=='SELECT')return;S[f]=e.target.value;if(f==='cadTurno'||f==='cadPerfil')$('#cadLista').innerHTML=cadListaHTML();else render();});
+root.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.gadd!==undefined&&t.value){const E=S.metasEdit,i=+t.dataset.gadd,f=t.value,g=E.gr[i];if(!g)return;E.gr.forEach((x,j)=>{if(j!==i)x.f=x.f.filter(y=>y!==f);});g.f=[...g.f,f].sort();E.gr=E.gr.filter(x=>x.f.length);render();}});
 root.addEventListener('change',e=>{if(e.target.id==='lembHora'&&e.target.value){S.lembrete=e.target.value;setMeta('lembrete',S.lembrete);toast('Lembrete diário às '+S.lembrete,'ok');}});
 root.addEventListener('keydown',e=>{if(S.apres&&S.apTela&&['ArrowRight','ArrowLeft','PageDown','PageUp',' ','Escape'].includes(e.key)){e.preventDefault();if(e.key==='Escape'){ACOES['ap-tela']();return;}ACOES['ap-ir']({dataset:{d:['ArrowLeft','PageUp'].includes(e.key)?-1:1}});return;}if(e.key==='Enter'&&(e.target.id==='lgSenha'||e.target.id==='lgMat')){e.preventDefault();if(e.target.id==='lgMat')$('#lgSenha').focus();else entrar();}});
 $('#filePlan').addEventListener('change',e=>{const f=e.target.files[0];if(f)(S.impAlvo==='loc'?importarLocais:importarColaboradores)(f);e.target.value='';});
