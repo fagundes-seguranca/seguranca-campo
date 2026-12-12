@@ -330,6 +330,8 @@ table.rk td{vertical-align:middle}td.okc{color:var(--ok);font-weight:800}
 .mr2-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#0a3fae;text-transform:uppercase;letter-spacing:.06em;margin:12px 0 4px}.mr2-h:first-child{margin-top:0}.mr2-h svg.i{width:14px;height:14px}
 .rk-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}.rk-tabs button{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #dbe3f3;background:#fff;color:#2a3553;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.rk-tabs button svg.i{width:16px;height:16px}.rk-tabs button small{background:#eef3fd;color:#5d6884;border-radius:999px;padding:1px 8px;font-size:11.5px}.rk-tabs button.on{background:#0a3fae;border-color:#0a3fae;color:#fff}.rk-tabs button.on small{background:rgba(255,255,255,.2);color:#fff}body[data-tema=escuro] .rk-tabs button:not(.on){background:#121b2e;border-color:#2a3654;color:var(--tx)}
 .mt-rk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:8px 10px;border-radius:12px;background:#f1f5fd}.mt-rk label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#2a3553;cursor:pointer}.mt-rk input[type=checkbox]{width:18px!important;height:18px!important;min-height:0!important;margin:0;padding:0;accent-color:#0a3fae;flex:none}.mt-rk label svg.i{width:15px;height:15px}.mt-rk input[type=text]{flex:1;min-width:140px;font-size:13px;padding:6px 10px}.mt-rk.on{background:#e7eefc;box-shadow:inset 3px 0 0 #0a3fae}
+.mt-sujo{position:sticky;top:8px;z-index:6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:#fff7e0;border:1.5px solid #f1cf6a;box-shadow:0 12px 24px -16px rgba(150,110,0,.6)}.mt-sujo>svg.i{width:20px;height:20px;color:#b07d00;flex:none}.mt-sujo b{display:block;color:#6b4c00}.mt-sujo small{display:block;color:#8a6a1c;font-size:12px}body[data-tema=escuro] .mt-sujo{background:#2a2410;border-color:#6b5a1c}
+.tb.mt{width:100%;table-layout:auto}.tb.mt td:first-child{min-width:0}.tb.mt td.n,.tb.mt th.n{width:1%;white-space:nowrap}.tb.mt .minp{width:64px!important;min-width:0!important;padding-left:6px!important;padding-right:6px!important}
 .mt-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1f8f3a;margin-right:3px}.tb.mt th{position:static!important}.mt-acts{gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .mt-gh{display:flex;align-items:flex-start;gap:6px;margin-bottom:6px}.mt-gf{flex:1;display:flex;flex-wrap:wrap;gap:6px}
 .mt-tag{display:inline-flex;align-items:center;gap:4px;background:#eaf0fc;color:#0a2a78;border-radius:10px;padding:4px 6px 4px 10px;font-size:12.5px;font-weight:700}
@@ -1243,7 +1245,7 @@ body[data-tema=escuro] .sl-x b{color:var(--tx)}body[data-tema=escuro] .sl-i:hove
    o servidor (Google Apps Script) confirma o recebimento.
    Perfis: LANÇADOR (só lança) e ADMINISTRADOR (vê tudo).
    ===================================================================== */
-const APP_VERSION='5.4.1';
+const APP_VERSION='5.5.0';
 const TURNOS=['A','B','C','ADM'];
 const PERFIS=['LANÇADOR','ADMINISTRADOR'];
 
@@ -1579,7 +1581,7 @@ const root=$('#root');
 const NAV_ADM=[['painel','Painel gerencial','chart'],['avisos','Avisos','bell'],['ranking','Ranking','trophy'],['metas','Metas','target'],['pendencias','Pendências','radar'],['locais','Áreas e frentes','map'],['acoes','Plano de ação','flag'],['registros','Lançamentos','list'],['lancar','Lançar documento','plus'],['cadastro','Cadastro','users'],['config','Configurações','gear'],['sobre','Sobre o app','info']];
 const NAV_ADM_MOB=[['painel','Painel','chart'],['ranking','Ranking','trophy'],['+','Lançar','plus'],['avisos','Avisos','bell'],['mais','Mais','dots']];
 const NAV_LAN=[['lancar','Início','home'],['meus','Meus','list'],['+','Lançar','plus'],['avisos','Avisos','bell'],['sobre','Mais','dots']];
-const TIT={locais:'Áreas e frentes',painel:'Painel gerencial',ranking:'Ranking de lançamentos',metas:'Metas de lançamento',pendencias:'Pendências por colaborador',registros:'Lançamentos',acoes:'Plano de ação',lancar:'Lançar documento',cadastro:'Cadastro de colaboradores',config:'Configurações',meus:'Meus envios',form:'Preenchimento',mais:'Mais opções',avisos:'Avisos',sobre:'Sobre o app'};
+const TIT={locais:'Áreas e frentes',painel:'Painel gerencial',ranking:'Ranking – Campeões da Prevenção',metas:'Metas de lançamento',pendencias:'Pendências por colaborador',registros:'Lançamentos',acoes:'Plano de ação',lancar:'Lançar documento',cadastro:'Cadastro de colaboradores',config:'Configurações',meus:'Meus envios',form:'Preenchimento',mais:'Mais opções',avisos:'Avisos',sobre:'Sobre o app'};
 function telasPermitidas(){return isAdm()?['locais','painel','ranking','metas','pendencias','registros','acoes','lancar','cadastro','config','form','meus','mais','avisos','sobre']:['lancar','meus','form','avisos','sobre'];}
 function ir(t){S.tela=t;S.verId=null;S.verRemoto=null;render();window.scrollTo(0,0);}
 function render(){
@@ -1670,6 +1672,10 @@ function minhasMetasHTML(){
 
 /* ------------------------------ Novidades (histórico de versões) ------------------------------ */
 const CHANGELOG=[
+ {v:'5.5.0',data:'2026-12-12',itens:[
+  ['download','PowerPoint no padrão Fagundes','O PowerPoint da reunião foi refeito no padrão das apresentações da Fagundes: capa com a foto dos caminhões, sumário, abertura de cada seção, painéis com o número em destaque, cartões de indicadores, próximos passos e encerramento.'],
+  ['trophy','Ranking – Campeões da Prevenção','A tela de Ranking e o pódio ganharam o nome “Ranking – Campeões da Prevenção”.']]},
+ {v:'5.4.2',data:'2026-12-12',itens:[['trophy','Ranking separado mais firme','A marcação “Ranking separado” e as metas por grupo não se perdem mais na sincronização, e aparece o aviso “Alterações ainda não salvas” com o botão Salvar no topo da tela de Metas.']]},
  {v:'5.4.1',data:'2026-12-12',itens:[['trophy','Logo no pódio','Símbolo da Fagundes discreto ao fundo do pódio do Ranking.']]},
  {v:'5.4.0',data:'2026-12-12',itens:[
   ['trophy','Pódio novo','Palco com luz no 1º lugar, degraus de ouro, prata e bronze que sobem, anel com o % da meta em volta de cada colaborador, coroa no campeão e o resultado de cada documento.']]},
@@ -1827,7 +1833,7 @@ const somaMeta=o=>TIPOS.reduce((a,t)=>a+(+(o||{})[t]||0),0);
 function semana(off=0){const d=new Date(),dw=(d.getDay()+6)%7,seg=new Date(d.getFullYear(),d.getMonth(),d.getDate()-dw+7*off);return [isoD(seg),isoD(new Date(seg.getFullYear(),seg.getMonth(),seg.getDate()+6))];}
 function atingimento(real,meta){let m=0,r=0;TIPOS.forEach(t=>{const mt=+(meta||{})[t]||0;if(mt){m+=mt;r+=Math.min((real||{})[t]||0,mt);}});return m?r/m*100:null;}
 async function aplicarLocaisServidor(l){if(!Array.isArray(l)||S.regs.some(r=>r.tipo==='LOCAIS'&&r.status==='pendente'))return;S.locais=l;await setMeta('locais',l);}
-async function aplicarMetasServidor(m){if(!m||S.regs.some(r=>r.tipo==='METAS'&&r.status==='pendente'))return;S.metas=m;await setMeta('metas',m);}
+async function aplicarMetasServidor(m){if(!m||S.regs.some(r=>r.tipo==='METAS'&&r.status==='pendente'))return;S.metas=metasCompletar(m);await setMeta('metas',m);}
 
 /* ------------------------------ Formulário ------------------------------ */
 function valorPadrao(f){if(f.def==='hoje')return hoje();if(f.def==='agora')return agora();if(f.def==='eu')return pessoaStr(S.user);if(f.def==='unidade')return S.cfg.unidade||'';
@@ -2101,7 +2107,7 @@ function vApresentacao(){
 
 /* ------------------------------ PowerPoint da apresentação ------------------------------ */
 function apKpis(tmp){const tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
- const kp=[...tmp.querySelectorAll('.kpi')].map(x=>({l:tx(x.querySelector('.l')),v:tx(x.querySelector('.v')),d:tx(x.querySelector('.d')),c:x.style.getPropertyValue('--c')||'#0a3fae'}));
+ const kp=[...tmp.querySelectorAll('.kpi')].map(x=>({l:tx(x.querySelector('.l')),v:tx(x.querySelector('.v')),d:tx(x.querySelector('.d')),c:x.style.getPropertyValue('--c')||'#0a3fae',icS:(x.querySelector('.ki svg')||{}).innerHTML||''}));
  const ch=[...tmp.querySelectorAll('.hero-ch span')].filter(x=>x.querySelector('b')).map(x=>{const v=tx(x.querySelector('b'));return {v,l:tx(x).slice(v.length).trim()};});
  const an=[...tmp.querySelectorAll('.hero-an .an')].map(x=>({v:tx(x.querySelector('.an-c b')),l:tx(x.querySelector('.an-x span'))})).filter(x=>x.v);
  return {kp,ch,an};}
@@ -2125,125 +2131,170 @@ function pptLeitura(px){try{
   if(!pc&&sm){r[0].s=`${Math.round(so[0].v/sm*100)}% do total`;const t3=so.slice(0,3).reduce((a,x)=>a+x.v,0);if(so.length>3)r.push({v:Math.round(t3/sm*100)+'%',l:'concentrado nos 3 primeiros'});r.push({v:String(sm),l:'total no período'});}
   if(so[1])r.push({v:so[1].v+(pc?'%':''),l:'2º: '+String(so[1].l)});return r.slice(0,4);}
  const n=(px.D&&px.D.rows||[]).length;return n?[{v:String(n),l:'registros no período'}]:[];}catch(e){return [];}}
+/* ---- PowerPoint no padrão Fagundes (Montserrat, capa com foto, seções, painéis marinho) ---- */
+async function carregaImg(src){return await new Promise((ok,er)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=er;im.src=src;});}
+async function icPng(nome,cor='#FFFFFF',px=96){try{const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${px}" height="${px}" fill="none" stroke="${cor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${String(nome).includes('<')?nome:(IC[nome]||IC.chart||'')}</svg>`;
+ const im=await carregaImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));const c=document.createElement('canvas');c.width=c.height=px;c.getContext('2d').drawImage(im,0,0,px,px);return c.toDataURL('image/png');}catch(e){return null;}}
+async function bgFoto(foto,modo){const im=await carregaImg(foto),W=modo==='meia'?1080:modo==='sum'?900:1920,H=1080,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const r=Math.max(W/im.width,H/im.height),dw=im.width*r,dh=im.height*r;let dx=(W-dw)/2;if(modo==='meia'||modo==='sum')dx=W-dw*0.86;if(modo==='capa')dx=W-dw;g.drawImage(im,dx,(H-dh)/2,dw,dh);
+ if(modo==='capa'){const l=g.createLinearGradient(0,0,W,0);l.addColorStop(0,'rgba(10,31,77,.97)');l.addColorStop(.36,'rgba(10,31,77,.9)');l.addColorStop(.62,'rgba(10,31,77,.45)');l.addColorStop(1,'rgba(10,31,77,.12)');g.fillStyle=l;g.fillRect(0,0,W,H);
+  const v=g.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(0,55,158,.25)');v.addColorStop(1,'rgba(10,31,77,.35)');g.fillStyle=v;g.fillRect(0,0,W,H);}
+ else if(modo==='fim'){g.fillStyle='rgba(10,31,77,.84)';g.fillRect(0,0,W,H);const v=g.createRadialGradient(W/2,H*.45,50,W/2,H*.45,W*.6);v.addColorStop(0,'rgba(0,55,158,.25)');v.addColorStop(1,'rgba(10,31,77,.35)');g.fillStyle=v;g.fillRect(0,0,W,H);}
+ else{g.fillStyle='rgba(10,31,77,.08)';g.fillRect(0,0,W,H);}
+ return c.toDataURL('image/jpeg',.86);}
 async function gerarPPTX(){
  if(!S._apDados)throw new Error('abra o modo apresentação primeiro');
  await carregaPptx();
- const {a,b,sl,turno}=S._apDados,P=new PptxGenJS();P.layout='LAYOUT_WIDE';P.author=S.user?S.user.nome:'';P.company='Fagundes Construção e Mineração';P.title='Reunião semanal de Segurança';
- const F='Calibri',NAV='0B2257',AZ='0A3FAE',AZ2='2552C0',VD='95D324',CZ='7D89A6',CL='F4F7FD',W=13.333;
- const [logoA,logoB,foto,simbB]=await Promise.all([paraDataURL(ASSET.logoA),paraDataURL(ASSET.logoB),paraDataURL(ASSET.foto),paraDataURL(ASSET.simbB)]);
- const per=`${fData(a)} a ${fData(b)}${turno?' · Turno '+turno:''}`,uni=S.cfg.unidade||'',perL=`${fData(a)} a ${fData(b)} · ${turno?'Turno '+turno:'todos os turnos'}`;
- const secs=[];sl.forEach(x=>{if(!secs.length||secs[secs.length-1].nome!==x.sec)secs.push({nome:x.sec,cor:corHex(x.cor,AZ),graf:[]});const q=secs[secs.length-1];if(x.px&&x.px.tipo!=='kpi'&&x.px.id!=='g-cal')q.graf.push(x.t);});
+ const {a,b,sl,turno}=S._apDados,P=new PptxGenJS();P.layout='LAYOUT_WIDE';P.author=S.user?S.user.nome:'';P.company='Fagundes Construção e Mineração';P.title='Reunião Semanal de Segurança';
+ const MF='Montserrat',F='Calibri',NAV='0A1F4D',AZ='00379E',VD='95D324',VDE='5E8F00',CZ='5F6B7D',CZ2='8A8F99',W=13.333,uni=S.cfg.unidade||'EDR9';
+ const [logoA,logoB,foto]=await Promise.all([paraDataURL(ASSET.logoA),paraDataURL(ASSET.logoB),paraDataURL(ASSET.foto)]);
+ const [bgCapa,bgMeia,bgSum,bgFim]=await Promise.all([bgFoto(foto,'capa'),bgFoto(foto,'meia'),bgFoto(foto,'sum'),bgFoto(foto,'fim')]);
+ const per=`${fData(a)} a ${fData(b)}`,perL=`${per} · ${turno?'Turno '+turno:'todos os turnos'}`,rod=`Reunião Semanal de Segurança · ${uni}`;
+ const icCache={};const icone=async n=>icCache[n]||(icCache[n]=await icPng(n));
+ const secs=[];sl.forEach(x=>{if(x.px&&x.px.id==='g-cal')return;if(!secs.length||secs[secs.length-1].nome!==x.sec)secs.push({nome:x.sec,cor:corHex(x.cor,AZ),graf:[],ic:'chart',kp:null});const q=secs[secs.length-1];if(x.px&&x.px.tipo==='kpi')q.kp=x.px;else if(x.px)q.graf.push(x.t);if(x.px&&x.px.tipo==='acoes')q.ic='flag';});
+ secs.forEach(q=>{const dk=TIPOS.find(t=>DOCS[t].nome===q.nome||(PTABS().find(p=>p[0]===t)||[])[1]===q.nome);if(dk)q.ic=DOCS[dk].ic;});
+ for(const q of secs)q.icd=await icone(q.ic);const icLeit=await icone('chart'),icFlag=await icone('flag'),icTro=await icone('trophy');
  const geral=(sl.find(x=>x.px&&x.px.tipo==='kpi')||{}).px||{kp:[],ch:[],an:[]};
- P.defineSlideMaster({title:'FAG',background:{color:'FFFFFF'},objects:[{image:{x:0.45,y:0.4,w:1.9,h:1.9*94/640,data:logoA}},{line:{x:0.45,y:1.2,w:12.43,h:0,line:{color:'E6EBF4',width:1}}},{rect:{x:0.45,y:1.17,w:0.75,h:0.06,fill:{color:AZ2}}},{rect:{x:1.2,y:1.17,w:0.45,h:0.06,fill:{color:VD}}},
-  {text:{text:'Fagundes Construção e Mineração · Segurança do Trabalho',options:{x:0.45,y:7.1,w:7,h:0.26,fontFace:F,fontSize:9,color:'A3ACC2',margin:0}}}],slideNumber:{x:12.3,y:7.1,w:0.58,h:0.26,fontFace:F,fontSize:9,color:'A3ACC2',align:'right'}});
- const rect=(s,x,y,w,h,cor,o={})=>s.addShape(o.r?P.ShapeType.roundRect:P.ShapeType.rect,{x,y,w,h,fill:{color:cor,transparency:o.t||0},line:o.l?{color:o.l,width:0.75}:{type:'none'},...(o.r?{rectRadius:o.r}:{})});
- const cabec=(s,sec,t,cor)=>{s.addText(String(sec||'').toUpperCase(),{x:2.65,y:0.27,w:7.0,h:0.3,fontFace:F,fontSize:10.5,bold:true,color:cor,charSpacing:1.5,margin:0});
-  s.addText(t,{x:2.65,y:0.53,w:7.2,h:0.55,fontFace:F,fontSize:24,bold:true,color:NAV,margin:0,fit:'shrink'});
-  s.addText(per,{x:9.9,y:0.42,w:2.98,h:0.4,fontFace:F,fontSize:11,bold:true,color:'4A5675',align:'right',margin:0});};
- {const c=P.addSlide();c.background={color:NAV};
-  c.addImage({data:foto,x:0,y:0,w:W,h:7.5,sizing:{type:'cover',w:W,h:7.5}});
-  rect(c,0,0,W,7.5,'06163A',{t:72});rect(c,0,0,7.6,7.5,'06163A',{t:22});[[7.6,35],[8.1,48],[8.6,60]].forEach(([x,t])=>rect(c,x,0,0.5,7.5,'06163A',{t}));
-  c.addImage({data:logoB,x:0.75,y:0.7,w:2.8,h:2.8*94/640});
-  c.addText(`SEGURANÇA EM CAMPO${uni?' · '+uni.toUpperCase():''}`,{x:0.75,y:2.05,w:7,h:0.35,fontFace:F,fontSize:13,bold:true,color:VD,charSpacing:2,margin:0});
-  c.addText('Reunião semanal de Segurança',{x:0.75,y:2.45,w:7.2,h:1.7,fontFace:F,fontSize:46,bold:true,color:'FFFFFF',valign:'top',margin:0});
-  rect(c,0.75,4.25,1.2,0.08,VD);
-  c.addText(perL,{x:0.75,y:4.45,w:7,h:0.4,fontFace:F,fontSize:18,color:'FFFFFF',margin:0});
+ P.defineSlideMaster({title:'FAG',background:{color:'FFFFFF'},objects:[{image:{x:0.5,y:6.98,w:1.3,h:1.3*94/640,data:logoA}},{text:{text:rod,options:{x:7.6,y:6.95,w:4.75,h:0.26,fontFace:F,fontSize:9,color:CZ2,align:'right',margin:0}}}],slideNumber:{x:12.4,y:6.95,w:0.45,h:0.26,fontFace:MF,fontSize:9,bold:true,color:AZ,align:'right'}});
+ const sh={type:'outer',color:AZ,opacity:0.12,blur:8,offset:2,angle:90};
+ const card=(s,x,y,w,h,o={})=>s.addShape(P.ShapeType.roundRect,{x,y,w,h,fill:{color:o.fill||'FFFFFF'},line:o.line===false?{type:'none'}:{color:o.line||'E6ECF7',width:0.75},rectRadius:o.r||0.12,shadow:o.sombra===false?undefined:sh});
+ const ret=(s,x,y,w,h,cor)=>s.addShape(P.ShapeType.rect,{x,y,w,h,fill:{color:cor},line:{type:'none'}});
+ const kick=(s,t,x=0.5,y=0.36,cor=VDE,w=11)=>s.addText(String(t).toUpperCase(),{x,y,w,h:0.26,fontFace:MF,fontSize:10,bold:true,color:cor,charSpacing:4,margin:0});
+ const tit=(s,t,x=0.5,y=0.62,w=12.3,sz=28,cor=AZ)=>s.addText(t,{x,y,w,h:0.62,fontFace:MF,fontSize:sz,bold:true,color:cor,margin:0,fit:'shrink',valign:'middle'});
+ const circIc=(s,x,y,d,img,fill=AZ)=>{s.addShape(P.ShapeType.ellipse,{x,y,w:d,h:d,fill:{color:fill},line:{color:VD,width:2}});if(img)s.addImage({data:img,x:x+d*0.24,y:y+d*0.24,w:d*0.52,h:d*0.52});};
+ /* painel marinho com número em destaque */
+ const painel=(s,x,y,w,h,o)=>{s.addShape(P.ShapeType.roundRect,{x,y,w,h,fill:{color:NAV},line:{type:'none'},rectRadius:0.14,shadow:sh});let yy=y+0.32;
+  if(o.img){circIc(s,x+0.32,yy,0.62,o.img);yy+=0.85;}
+  s.addText(String(o.kick||'').toUpperCase(),{x:x+0.32,y:yy,w:w-0.6,h:0.28,fontFace:MF,fontSize:10.5,bold:true,color:VD,charSpacing:4,margin:0,fit:'shrink'});yy+=0.34;
+  s.addText(String(o.big??''),{x:x+0.32,y:yy,w:w-0.6,h:1.05,fontFace:MF,fontSize:o.bigSz||54,bold:true,color:o.bigCor||'FFFFFF',margin:0,valign:'middle',fit:'shrink'});yy+=1.08;
+  if(o.desc){s.addText(o.desc,{x:x+0.32,y:yy,w:w-0.6,h:0.62,fontFace:F,fontSize:13.5,color:'E3EAF8',margin:0,valign:'top',fit:'shrink'});yy+=0.68;}
+  ret(s,x+0.32,yy,0.75,0.04,VD);yy+=0.2;
+  const it=(o.itens||[]).filter(q=>q&&q.v!==undefined&&q.v!=='');const room=y+h-0.55-yy,ih=Math.min(0.62,it.length?room/it.length:0.6);
+  it.forEach(q=>{s.addText([{text:String(q.v)+'  ',options:{fontFace:MF,fontSize:ih>0.5?17:14,bold:true,color:q.c||'FFFFFF'}},{text:String(q.l||''),options:{fontFace:F,fontSize:ih>0.5?11.5:10.5,color:'C9D3E6'}}],{x:x+0.32,y:yy,w:w-0.6,h:ih,margin:0,valign:'middle',fit:'shrink'});yy+=ih;});
+  if(o.foot)s.addText(o.foot,{x:x+0.32,y:y+h-0.45,w:w-0.6,h:0.3,fontFace:F,fontSize:10,color:'A9B6D3',margin:0});};
+ /* 1. capa */
+ {const s=P.addSlide();s.background={data:bgCapa};
+  s.addImage({data:logoB,x:0.75,y:0.85,w:2.45,h:2.45*94/640});
+  s.addText(`SEGURANÇA EM CAMPO · ${uni.toUpperCase()}`,{x:0.75,y:2.1,w:7.5,h:0.3,fontFace:MF,fontSize:11,bold:true,color:VD,charSpacing:5,margin:0});
+  s.addText('Reunião Semanal de Segurança',{x:0.75,y:2.45,w:7.4,h:1.25,fontFace:MF,fontSize:36,bold:true,color:'FFFFFF',margin:0,valign:'top',fit:'shrink'});
+  s.addText(`Indicadores de ${perL}`,{x:0.75,y:3.8,w:7.4,h:0.4,fontFace:F,fontSize:15,color:'E3EAF8',margin:0});
   const hl=[...(geral.an||[]),...(geral.ch||[])].slice(0,4);
-  hl.forEach((h,i)=>{const x=0.75+i*1.82;rect(c,x,5.35,1.68,1.05,'FFFFFF',{t:88,r:0.1});c.addText([{text:h.v,options:{fontSize:22,bold:true,color:'FFFFFF',breakLine:true}},{text:h.l,options:{fontSize:9.5,color:'C9D4EC'}}],{x:x+0.12,y:5.35,w:1.5,h:1.05,fontFace:F,valign:'middle',margin:0,fit:'shrink'});});
-  c.addText(`Gerado em ${fDT(Date.now())} · dados do app Segurança em Campo`,{x:0.75,y:6.85,w:7,h:0.3,fontFace:F,fontSize:9.5,color:'A9B6D3',margin:0});}
- {const s=P.addSlide({masterName:'FAG'});cabec(s,'Reunião semanal','Pauta',AZ);
-  const n=secs.length,cols=n>4?2:1,rows=Math.ceil(n/cols),cw=cols>1?6.1:12.43,rh=Math.min(1.15,5.4/rows);
-  secs.forEach((q,i)=>{const x=0.45+(cols>1?Math.floor(i/rows)*6.33:0),y=1.55+(i%rows)*rh;
-   rect(s,x,y,cw,rh-0.15,CL,{r:0.1});rect(s,x,y+0.12,0.08,rh-0.39,q.cor);
-   s.addText(String(i+1).padStart(2,'0'),{x:x+0.3,y,w:0.9,h:rh-0.15,fontFace:F,fontSize:28,bold:true,color:q.cor,valign:'middle',margin:0});
-   s.addText([{text:q.nome,options:{fontSize:17,bold:true,color:NAV,breakLine:true}},{text:q.graf.slice(0,4).join(' · ')+(q.graf.length>4?' …':''),options:{fontSize:10.5,color:CZ}}],{x:x+1.25,y,w:cw-1.5,h:rh-0.15,fontFace:F,valign:'middle',margin:0,fit:'shrink'});});}
+  hl.forEach((q,i)=>{const x=0.75+i*1.85;ret(s,x,4.75,0.04,0.95,VD);s.addText(String(q.v),{x:x+0.2,y:4.72,w:1.6,h:0.5,fontFace:MF,fontSize:24,bold:true,color:'FFFFFF',margin:0,fit:'shrink'});s.addText(String(q.l),{x:x+0.2,y:5.2,w:1.55,h:0.5,fontFace:F,fontSize:10.5,color:'C9D3E6',margin:0,valign:'top',fit:'shrink'});});
+  s.addText(`Gerado em ${fDT(Date.now())} pelo app Segurança em Campo`,{x:0.75,y:6.8,w:7,h:0.3,fontFace:F,fontSize:9.5,color:'A9B6D3',margin:0});}
+ /* 2. sumário */
+ {const s=P.addSlide({masterName:'FAG'});s.addImage({data:bgSum,x:0,y:0,w:4.6,h:7.5});
+  s.addImage({data:logoA,x:5.3,y:0.5,w:1.5,h:1.5*94/640});kick(s,'Sumário',5.3,1.05);tit(s,'Pauta da reunião',5.3,1.32,7.5,26);
+  const n=secs.length,top=2.2,ch=Math.min(0.72,(6.7-top)/n-0.1);
+  secs.forEach((q,i)=>{const y=top+i*(ch+0.1),fim=i===n-1;card(s,5.3,y,7.5,ch);
+   s.addShape(P.ShapeType.ellipse,{x:5.5,y:y+(ch-0.48)/2,w:0.48,h:0.48,fill:{color:fim?VD:AZ},line:{type:'none'}});
+   s.addText(String(i+1).padStart(2,'0'),{x:5.5,y:y+(ch-0.48)/2,w:0.48,h:0.48,fontFace:MF,fontSize:11,bold:true,color:fim?NAV:'FFFFFF',align:'center',valign:'middle',margin:0});
+   s.addText([{text:q.nome,options:{fontFace:MF,fontSize:13,bold:true,color:NAV,breakLine:true}},{text:q.graf.slice(0,4).join(' · ')+(q.graf.length>4?' …':''),options:{fontFace:F,fontSize:9.5,color:CZ}}],{x:6.15,y,w:6.5,h:ch,margin:0,valign:'middle',fit:'shrink'});});}
+ /* 3. seções */
  let si=-1;
- sl.forEach(x=>{const px=x.px||{},cor=corHex(x.cor,AZ);
-  if(px.id==='g-cal')return;
-  if(px.tipo==='kpi'){si++;pptAbertura(P,secs[si]||{nome:x.sec,cor},si,px,x.t,{F,NAV,CZ,CL,per,logoA,simbB,rect});return;}
-  if(si<0||secs[si].nome!==x.sec)si++;
-  const s=P.addSlide({masterName:'FAG'});cabec(s,x.sec,x.t,cor);
-  const Y0=1.45,AH=5.5,CW=9.05,lei=pptLeitura(px);
-  const PX=9.75,PW=3.13;rect(s,PX,Y0,PW,AH,CL,{r:0.08});rect(s,PX,Y0,PW,0.07,cor);
-  s.addText('LEITURA RÁPIDA',{x:PX+0.25,y:Y0+0.2,w:PW-0.5,h:0.3,fontFace:F,fontSize:10,bold:true,color:cor,charSpacing:1.5,margin:0});
-  let yy=Y0+0.6;lei.slice(0,4).forEach((q,i)=>{const big=i===0;
-   s.addText(q.v,{x:PX+0.25,y:yy,w:PW-0.5,h:big?0.62:0.48,fontFace:F,fontSize:big?32:22,bold:true,color:q.c||NAV,margin:0,fit:'shrink'});yy+=big?0.62:0.48;
-   s.addText(q.l+(q.s?` · ${q.s}`:''),{x:PX+0.25,y:yy,w:PW-0.5,h:0.42,fontFace:F,fontSize:10.5,color:'5B6478',margin:0,valign:'top',fit:'shrink'});yy+=0.5;
-   if(i<Math.min(lei.length,4)-1){s.addShape(P.ShapeType.line,{x:PX+0.25,y:yy-0.04,w:PW-0.5,h:0,line:{color:'DFE6F3',width:0.75}});yy+=0.1;}});
-  const nota=txtPlano(x.nota);if(nota&&yy<Y0+AH-0.75)s.addText(nota,{x:PX+0.25,y:yy+0.1,w:PW-0.5,h:Y0+AH-yy-0.3,fontFace:F,fontSize:10,italic:true,color:'5B6478',margin:0,valign:'bottom',fit:'shrink'});
-  if(px.tipo==='acoes')pptAcoes(P,s,px.venc,Y0,AH,CW,F,NAV);
-  else if(px.k==='barras')pptBarras(P,s,px.itens,px.o,Y0,AH,CW,F,NAV,CZ);
-  else if(px.k==='colunas')pptColunas(P,s,px.o,px.D,Y0,AH,CW,F,NAV,CZ);
-  else if(px.k==='linha')pptLinha(P,s,px.o,Y0,AH,CW,F,NAV,CZ);
-  else{const D=px.D||{},r=D.rows||[];if(r.length&&r.length<=12&&(D.cols||[]).length<=3&&r.every(q=>typeof q[1]==='number'))pptBarras(P,s,r.map(q=>{const dk=TIPOS.find(t=>DOCS[t].curto===q[0]||DOCS[t].nome===q[0]);return {l:q[0],v:q[1],cor:dk?DOCS[dk].hex:''};}),{},Y0,AH,CW,F,NAV,CZ);else pptTabela(P,s,D,Y0,AH,CW,F,NAV);}
- });
- {const c=P.addSlide();c.background={color:NAV};c.addImage({data:foto,x:0,y:0,w:W,h:7.5,sizing:{type:'cover',w:W,h:7.5}});rect(c,0,0,W,7.5,'06163A',{t:30});
-  c.addImage({data:logoB,x:0.75,y:0.7,w:2.4,h:2.4*94/640});
-  c.addText('Segurança é compromisso de todos.',{x:0.75,y:2.5,w:11.5,h:0.9,fontFace:F,fontSize:40,bold:true,color:'FFFFFF',margin:0});
-  rect(c,0.75,3.5,1.2,0.08,VD);
-  const ac=sl.find(x=>x.px&&x.px.tipo==='acoes'),nv=ac?(ac.px.total||ac.px.venc.length):0;
-  c.addText([{text:'Próximos passos',options:{bold:true,color:VD,fontSize:14,breakLine:true}},
-   ...[nv?`• Cobrar as ${nv} ação(ões) vencida(s) com os responsáveis`:'• Plano de ação sem nenhuma ação vencida',
-    ...['c-cat','i-cat'].map(id=>{const g=sl.find(x=>x.px&&x.px.id===id),it=g&&g.px.itens&&g.px.itens[0];return it?`• Desvio mais observado (${g.sec}): ${it.l} — ${it.v}`:'';}).filter(Boolean),
-    ...((geral.an||[]).filter(x=>/meta/i.test(x.l)).map(x=>`• ${x.l}: ${x.v} atingido`))].map((t,i,arr)=>({text:t,options:{breakLine:i<arr.length-1}}))],{x:0.75,y:3.8,w:9,h:1.8,fontFace:F,fontSize:16,color:'FFFFFF',margin:0,valign:'top',paraSpaceAfter:6});
-  c.addText(`${uni?uni+' · ':''}${perL}`,{x:0.75,y:6.85,w:9,h:0.3,fontFace:F,fontSize:10,color:'C9D4EC',margin:0});}
+ for(const x of sl){const px=x.px||{};if(px.id==='g-cal')continue;
+  if(px.tipo==='kpi'||(px.tipo==='acoes'&&(si<0||secs[si].nome!==x.sec))){si++;const q=secs[si];
+   // abertura da seção
+   const s=P.addSlide();s.background={color:'FFFFFF'};s.addImage({data:bgMeia,x:6.9,y:0,w:6.433,h:7.5});
+   s.addImage({data:logoA,x:0.6,y:0.55,w:1.6,h:1.6*94/640});
+   s.addText(String(si+1).padStart(2,'0'),{x:0.6,y:1.55,w:3,h:1.25,fontFace:MF,fontSize:80,bold:true,color:VD,margin:0});
+   s.addText(`SEÇÃO ${String(si+1).padStart(2,'0')} DE ${String(secs.length).padStart(2,'0')}`,{x:0.6,y:2.95,w:5,h:0.28,fontFace:MF,fontSize:10,bold:true,color:CZ,charSpacing:4,margin:0});
+   s.addText(q.nome,{x:0.6,y:3.25,w:6,h:0.9,fontFace:MF,fontSize:30,bold:true,color:AZ,margin:0,valign:'top',fit:'shrink'});
+   s.addText(q.graf.length?q.graf.slice(0,5).join(' · '):'Indicadores do período',{x:0.6,y:4.2,w:5.8,h:0.9,fontFace:F,fontSize:13,color:CZ,margin:0,valign:'top',fit:'shrink'});
+   const n=secs.length,bw=(5.9-(n-1)*0.08)/n;secs.forEach((z,j)=>{ret(s,0.6+j*(bw+0.08),6.15,bw,0.06,j===si?VD:'DDE2EA');s.addText(String(j+1).padStart(2,'0'),{x:0.6+j*(bw+0.08),y:6.27,w:bw,h:0.22,fontFace:F,fontSize:8,color:j===si?VDE:'A9B1BE',bold:j===si,margin:0});});
+   if(px.tipo==='kpi'){// indicadores
+    const s2=P.addSlide({masterName:'FAG'});kick(s2,`${String(si+1).padStart(2,'0')} · ${q.nome} · indicadores`);tit(s2,`${q.nome} – indicadores do período`);
+    const an=px.an||[],ch=px.ch||[],kp=px.kp||[],big=an[0]||ch[0]||kp[0]||{v:'—',l:''};
+    painel(s2,0.5,1.5,3.75,5.25,{img:q.icd,kick:q.nome,big:big.v,desc:big.l,itens:[...an.slice(an[0]?1:0),...ch.slice(an[0]?0:1)].slice(0,4).map(z=>({v:z.v,l:z.l})),foot:perL});
+    s2.addText('INDICADORES DO PERÍODO',{x:4.6,y:1.5,w:8,h:0.26,fontFace:MF,fontSize:10,bold:true,color:CZ,charSpacing:4,margin:0});
+    const cols=kp.length>4?2:2,rows=Math.ceil(kp.length/cols)||1,gx=0.25,gy=0.2,x0=4.6,cw=(12.83-x0-(cols-1)*gx)/cols,top=1.9,chh=Math.min(2.2,(6.75-top-(rows-1)*gy)/rows);
+    for(let i=0;i<kp.length;i++){const c=kp[i],xx=x0+(i%cols)*(cw+gx),yy=top+Math.floor(i/cols)*(chh+gy),cor=corHex(c.c,AZ);card(s2,xx,yy,cw,chh);
+     const d=Math.min(0.66,chh-0.5);s2.addShape(P.ShapeType.ellipse,{x:xx+0.25,y:yy+(chh-d)/2,w:d,h:d,fill:{color:cor},line:{color:VD,width:1.5}});const ii=c.icS?await icone(c.icS):null;if(ii)s2.addImage({data:ii,x:xx+0.25+d*0.25,y:yy+(chh-d)/2+d*0.25,w:d*0.5,h:d*0.5});
+     s2.addText(String(c.l).toUpperCase(),{x:xx+0.25+d+0.22,y:yy+0.16,w:cw-d-0.65,h:0.3,fontFace:MF,fontSize:8.5,bold:true,color:CZ,charSpacing:1.5,margin:0,fit:'shrink'});
+     s2.addText(String(c.v),{x:xx+0.25+d+0.22,y:yy+0.44,w:cw-d-0.65,h:Math.min(0.62,chh*0.42),fontFace:MF,fontSize:26,bold:true,color:NAV,margin:0,valign:'middle',fit:'shrink'});
+     if(c.d)s2.addText(c.d,{x:xx+0.25+d+0.22,y:yy+0.44+Math.min(0.62,chh*0.42),w:cw-d-0.65,h:Math.max(0.26,chh-0.56-Math.min(0.62,chh*0.42)),fontFace:F,fontSize:11,color:AZ,margin:0,valign:'top',fit:'shrink'});}
+    continue;}}
+  // gráfico / tabela
+  const s=P.addSlide({masterName:'FAG'}),q=secs[Math.max(0,si)];kick(s,`${String(si+1).padStart(2,'0')} · ${x.sec}`);tit(s,x.t);
+  const Y0=1.5,AH=5.25,CW=8.85,lei=pptLeitura(px),PX=9.65,PW=3.18;
+  if(px.tipo==='acoes'){const v=px.venc||[];painel(s,0.5,Y0,3.4,AH,{img:icFlag,kick:'Plano de ação',big:String(px.total||0),bigCor:(px.total?'FF8A8A':'FFFFFF'),desc:px.total?'ações vencidas para cobrar dos responsáveis':'nenhuma ação vencida',itens:lei.slice(1).map(z=>({v:z.v,l:z.l})),foot:perL});
+   pptAcoes(P,s,v,Y0,AH,4.2,8.63,F,NAV,AZ);continue;}
+  const l0=lei[0]||{v:'—',l:''};
+  painel(s,PX,Y0,PW,AH,{img:icLeit,kick:'Leitura rápida',big:l0.v,bigSz:44,desc:l0.l+(l0.s?` · ${l0.s}`:''),itens:lei.slice(1,4).map(z=>({v:z.v,l:z.l})),foot:txtPlano(x.nota).slice(0,0)||perL});
+  if(px.k==='barras')pptBarras(P,s,px.itens,px.o,Y0,AH,CW,F,NAV,AZ);
+  else if(px.k==='colunas')pptColunas(P,s,px.o,px.D,Y0,AH,CW,F,NAV,AZ);
+  else if(px.k==='linha')pptLinha(P,s,px.o,Y0,AH,CW,F,NAV,AZ);
+  else{const D=px.D||{},r=D.rows||[];if(r.length&&r.length<=12&&(D.cols||[]).length<=3&&r.every(z=>typeof z[1]==='number'))pptBarras(P,s,r.map(z=>{const dk=TIPOS.find(t=>DOCS[t].curto===z[0]||DOCS[t].nome===z[0]);return {l:z[0],v:z[1],cor:dk?DOCS[dk].hex:''};}),{},Y0,AH,CW,F,NAV,AZ);else pptTabela(P,s,D,Y0,AH,CW,F,NAV,AZ);}
+  const nota=txtPlano(x.nota);if(nota)s.addText(nota,{x:0.5,y:1.22,w:8.85,h:0.24,fontFace:F,fontSize:10.5,italic:true,color:CZ,margin:0,fit:'shrink'});
+ }
+ /* 4. próximos passos */
+ {const s=P.addSlide({masterName:'FAG'});kick(s,'Encaminhamentos');tit(s,'Próximos passos da semana');
+  const ac=sl.find(x=>x.px&&x.px.tipo==='acoes'),nv=ac?(ac.px.total||0):0,pp=[];
+  pp.push(nv?{t:`Cobrar as ${nv} ação(ões) vencida(s)`,d:'Revisar prazos e responsáveis no Plano de ação.'}:{t:'Plano de ação em dia',d:'Nenhuma ação vencida no período.'});
+  ['c-cat','i-cat'].forEach(id=>{const g=sl.find(x=>x.px&&x.px.id===id),it=g&&g.px.itens&&g.px.itens[0];if(it)pp.push({t:`Desvio mais observado: ${it.l}`,d:`${it.v} ocorrência(s) · ${g.sec}. Reforçar no DDS da semana.`});});
+  const ipl=sl.find(x=>x.px&&x.px.k==='linha');if(ipl){const L=pptLeitura(ipl.px);if(L[0])pp.push({t:`IPS médio de ${L[0].v}`,d:`${L[2]?L[2].v+' '+L[2].l:''}${L[1]?' · '+L[1].l+': '+L[1].v:''}`});}
+  const mm=(geral.an||[]).find(z=>/meta/i.test(z.l));if(mm)pp.push({t:`Meta do mês em ${mm.v}`,d:'Manter os lançamentos em dia para atingir 100%.'});
+  const it=pp.slice(0,4),n=it.length,cw=(12.33-(n-1)*0.25)/n;
+  it.forEach((z,i)=>{const xx=0.5+i*(cw+0.25);card(s,xx,1.7,cw,3.6);s.addShape(P.ShapeType.ellipse,{x:xx+0.35,y:2.0,w:0.62,h:0.62,fill:{color:AZ},line:{type:'none'}});
+   s.addText(String(i+1),{x:xx+0.35,y:2.0,w:0.62,h:0.62,fontFace:MF,fontSize:16,bold:true,color:'FFFFFF',align:'center',valign:'middle',margin:0});
+   s.addText(z.t,{x:xx+0.35,y:2.85,w:cw-0.7,h:1.0,fontFace:MF,fontSize:16,bold:true,color:NAV,margin:0,valign:'top',fit:'shrink'});
+   s.addText(z.d,{x:xx+0.35,y:3.9,w:cw-0.7,h:1.2,fontFace:F,fontSize:13,color:CZ,margin:0,valign:'top',fit:'shrink'});});
+  card(s,0.5,5.6,12.33,0.95,{fill:'EEF9DC',line:'C9E9A0',sombra:false});s.addImage({data:icTro,x:0.75,y:5.83,w:0.5,h:0.5});
+  s.addText([{text:'Destaques da semana  ',options:{fontFace:MF,bold:true,color:'2F5A00',fontSize:13}},{text:'reconhecer quem bateu a meta e os registros de trabalho seguro na próxima reunião.',options:{fontFace:F,color:'2F5A00',fontSize:13}}],{x:1.4,y:5.6,w:11.2,h:0.95,margin:0,valign:'middle',fit:'shrink'});}
+ /* 5. encerramento */
+ {const s=P.addSlide();s.background={data:bgFim};s.addImage({data:logoB,x:W/2-1.5,y:2.25,w:3.0,h:3.0*94/640});
+  s.addText('Obrigado!',{x:0,y:3.0,w:W,h:0.7,fontFace:MF,fontSize:32,bold:true,color:'FFFFFF',align:'center',margin:0});
+  ret(s,W/2-0.4,3.8,0.8,0.05,VD);
+  s.addText('Juntos temos um mundo para construir.',{x:0,y:4.0,w:W,h:0.45,fontFace:F,fontSize:16,italic:true,color:'E3EAF8',align:'center',margin:0});
+  s.addText(`${rod} · ${perL}`,{x:0,y:4.5,w:W,h:0.3,fontFace:F,fontSize:10,color:'A9B6D3',align:'center',margin:0});}
  const blob=await P.write({outputType:'blob'});
  await baixarArquivo(blob,`Reuniao_Seguranca_${a}_a_${b}.pptx`);}
-function pptAbertura(P,q,si,px,tit,k){const {F,NAV,CZ,CL,per,logoA,simbB,rect}=k,s=P.addSlide();s.background={color:'FFFFFF'};
- const ac=q.cor==='0B2257'||q.cor==='0A3FAE'?'95D324':q.cor;
- rect(s,0,0,4.55,7.5,NAV);rect(s,0,0,0.14,7.5,ac);
- s.addImage({data:simbB,x:2.3,y:4.9,w:2.4,h:2.4,transparency:88});
- s.addText(String(si+1).padStart(2,'0'),{x:0.6,y:0.55,w:3.5,h:1.1,fontFace:F,fontSize:64,bold:true,color:ac,margin:0});
- s.addText(tit,{x:0.6,y:1.75,w:3.7,h:1.5,fontFace:F,fontSize:30,bold:true,color:'FFFFFF',valign:'top',margin:0,fit:'shrink'});
- s.addText(per,{x:0.6,y:3.3,w:3.7,h:0.35,fontFace:F,fontSize:12,color:'C9D4EC',margin:0});
- const hl=[...(px.an||[]),...(px.ch||[])].slice(0,5);let y=3.95;
- hl.forEach(h=>{s.addText([{text:h.v+'  ',options:{fontSize:20,bold:true,color:'FFFFFF'}},{text:h.l,options:{fontSize:11,color:'C9D4EC'}}],{x:0.6,y,w:3.75,h:0.5,fontFace:F,margin:0,valign:'middle',fit:'shrink'});y+=0.55;});
- s.addImage({data:logoA,x:10.85,y:0.45,w:2.0,h:2.0*94/640});
- s.addText('INDICADORES DO PERÍODO',{x:5.15,y:0.5,w:5.5,h:0.35,fontFace:F,fontSize:11,bold:true,color:q.cor==='0B2257'?'0A3FAE':q.cor,charSpacing:1.5,margin:0});
- const kp=px.kp||[],cols=kp.length>4?3:2,rows=Math.ceil(kp.length/cols)||1,gx=0.25,gy=0.25,x0=5.15,cw=(12.88-x0-(cols-1)*gx)/cols,ch=Math.min(2.75,(7.0-1.1-(rows-1)*gy)/rows);
- kp.forEach((c,i)=>{const x=x0+(i%cols)*(cw+gx),yy=1.1+Math.floor(i/cols)*(ch+gy),cor=corHex(c.c,'0A3FAE'),vh=Math.min(0.8,ch*0.42);
-  rect(s,x,yy,cw,ch,CL,{r:0.1});rect(s,x,yy+0.25,0.08,ch-0.5,cor);
-  s.addText(c.l,{x:x+0.3,y:yy+0.18,w:cw-0.5,h:0.45,fontFace:F,fontSize:12.5,bold:true,color:'5B6478',margin:0,valign:'top',fit:'shrink'});
-  s.addText(c.v,{x:x+0.3,y:yy+0.62,w:cw-0.5,h:vh,fontFace:F,fontSize:34,bold:true,color:NAV,margin:0,valign:'middle',fit:'shrink'});
-  if(c.d)s.addText(c.d,{x:x+0.3,y:yy+0.66+vh,w:cw-0.5,h:Math.max(0.3,ch-0.8-vh),fontFace:F,fontSize:10.5,color:CZ,margin:0,valign:'top',fit:'shrink'});});}
-function pptBarras(P,s,itens,o,Y0,AH,CW,F,NAV,CZ){
- if(!itens||!itens.length){s.addText('Sem dados no período',{x:0.45,y:Y0+1,w:CW,h:0.6,fontFace:F,fontSize:16,color:CZ,align:'center'});return;}
- const pc=o.max===100,mx=o.max||Math.max(...itens.map(i=>i.v),1),sm=itens.reduce((t,i)=>t+i.v,0),n=itens.length,rh=Math.min(0.78,AH/n),x0=0.5,bw=CW-0.1,top=n>2?Math.max(...itens.map(i=>i.v)):null;
- itens.forEach((it,i)=>{const y=Y0+0.05+i*rh,cor=corHex(it.cor||o.cor,'2552C0'),fs=rh>0.55?15:rh>0.45?13:11.5,dest=top!=null&&it.v===top;
-  s.addText(String(it.l),{x:x0,y,w:bw-1.9,h:rh*0.5,fontFace:F,fontSize:fs,color:'1C2540',bold:dest,margin:0,valign:'bottom',fit:'shrink'});
-  s.addText(`${it.v}${pc?'%':''}`,{x:x0+bw-1.85,y,w:1.1,h:rh*0.5,fontFace:F,fontSize:fs+2,bold:true,color:NAV,align:'right',margin:0,valign:'bottom'});
-  if(!pc&&sm)s.addText(`${Math.round(it.v/sm*100)}%`,{x:x0+bw-0.7,y,w:0.7,h:rh*0.5,fontFace:F,fontSize:11,color:'97A1B9',align:'right',margin:0,valign:'bottom'});
+function pptBarras(P,s,itens,o,Y0,AH,CW,F,NAV,AZ){
+ if(!itens||!itens.length){s.addText('Sem dados no período',{x:0.5,y:Y0+1,w:CW,h:0.6,fontFace:F,fontSize:16,color:'8A8F99',align:'center'});return;}
+ const pc=o.max===100,mx=o.max||Math.max(...itens.map(i=>i.v),1),sm=itens.reduce((t,i)=>t+i.v,0),n=itens.length,rh=Math.min(0.8,AH/n),x0=0.5,bw=CW,top=n>2?Math.max(...itens.map(i=>i.v)):null;
+ itens.forEach((it,i)=>{const y=Y0+0.05+i*rh,cor=corHex(it.cor||o.cor,AZ),fs=rh>0.55?14:rh>0.45?12.5:11,dest=top!=null&&it.v===top;
+  s.addText(String(it.l),{x:x0,y,w:bw-1.9,h:rh*0.5,fontFace:dest?'Montserrat':F,fontSize:dest?fs-0.5:fs,color:NAV,bold:dest,margin:0,valign:'bottom',fit:'shrink'});
+  s.addText(`${it.v}${pc?'%':''}`,{x:x0+bw-1.9,y,w:1.15,h:rh*0.5,fontFace:'Montserrat',fontSize:fs+1,bold:true,color:AZ,align:'right',margin:0,valign:'bottom'});
+  if(!pc&&sm)s.addText(`${Math.round(it.v/sm*100)}%`,{x:x0+bw-0.7,y,w:0.7,h:rh*0.5,fontFace:F,fontSize:10.5,color:'8A8F99',align:'right',margin:0,valign:'bottom'});
   const bh=Math.min(0.2,rh*0.28),by=y+rh*0.58;
-  s.addShape(P.ShapeType.roundRect,{x:x0,y:by,w:bw,h:bh,fill:{color:'E8EEFB'},line:{type:'none'},rectRadius:0.5});
+  s.addShape(P.ShapeType.roundRect,{x:x0,y:by,w:bw,h:bh,fill:{color:'E6ECF7'},line:{type:'none'},rectRadius:0.5});
   if(it.v>0)s.addShape(P.ShapeType.roundRect,{x:x0,y:by,w:Math.max(bh,bw*it.v/mx),h:bh,fill:{color:cor},line:{type:'none'},rectRadius:0.5});});}
-function pptColunas(P,s,o,D,Y0,AH,CW,F,NAV,CZ){
+function pptColunas(P,s,o,D,Y0,AH,CW,F,NAV,AZ){
  const cats=o.bk.map(b=>b.a===b.b?fDM(b.a):b.tip),mi=D.cols.indexOf('Meta da equipe');
- const st=o.series.length>1,ser=o.series.map(x=>({name:x.nome,labels:cats,values:x.vals.map(v=>st?(+v||null):(+v||0))})),cores=o.series.map(x=>corHex(x.hex,'2552C0'));
+ const st=o.series.length>1,ser=o.series.map(x=>({name:x.nome,labels:cats,values:x.vals.map(v=>st?(+v||null):(+v||0))})),cores=o.series.map(x=>corHex(x.hex,AZ));
  const many=cats.length>16;
- const base={x:0.4,y:Y0,w:CW+0.1,h:AH,catAxisLabelFontSize:many?9:11,catAxisLabelFontFace:F,valAxisLabelFontSize:10,valAxisLabelColor:'97A1B9',catAxisLabelColor:'5B6478',valGridLine:{color:'EEF1F7',size:0.75},catGridLine:{style:'none'},valAxisLineShow:false,
-  showLegend:st||mi>=0,legendPos:'b',legendFontSize:11,legendFontFace:F,dataLabelFontSize:many?8:11,dataLabelFontBold:true,dataLabelFontFace:F};
+ const base={x:0.4,y:Y0,w:CW+0.15,h:AH,catAxisLabelFontSize:many?9:11,catAxisLabelFontFace:F,valAxisLabelFontSize:10,valAxisLabelColor:'8A8F99',catAxisLabelColor:'5F6B7D',valGridLine:{color:'EEF0F3',size:0.75},catGridLine:{style:'none'},valAxisLineShow:false,
+  showLegend:st||mi>=0,legendPos:'b',legendFontSize:11,legendFontFace:F,legendColor:'5F6B7D',dataLabelFontSize:many?8:11,dataLabelFontBold:true,dataLabelFontFace:F};
  const bo={barDir:'col',barGrouping:st?'stacked':'clustered',chartColors:cores,barGapWidthPct:many?40:60,showValue:true,dataLabelColor:st?'FFFFFF':NAV,dataLabelPosition:st?'ctr':'outEnd'};
- if(mi>=0){const mv=D.rows.map(r=>+r[mi]||null);s.addChart([{type:P.charts.BAR,data:ser,options:bo},{type:P.charts.LINE,data:[{name:'Meta da equipe',labels:cats,values:mv}],options:{chartColors:['1F8F3A'],lineDataSymbol:'none',lineSize:2,lineDash:'dash',showValue:false}}],base);}
+ if(mi>=0){const mv=D.rows.map(r=>+r[mi]||null);s.addChart([{type:P.charts.BAR,data:ser,options:bo},{type:P.charts.LINE,data:[{name:'Meta da equipe',labels:cats,values:mv}],options:{chartColors:['5E8F00'],lineDataSymbol:'none',lineSize:2,lineDash:'dash',showValue:false}}],base);}
  else s.addChart(P.charts.BAR,ser,{...base,...bo});}
-function pptLinha(P,s,o,Y0,AH,CW,F,NAV,CZ){const p=o.pts||[];
- if(!p.length){s.addText('Sem IPS no período',{x:0.45,y:Y0+1,w:CW,h:0.6,fontFace:F,fontSize:16,color:CZ,align:'center'});return;}
+function pptLinha(P,s,o,Y0,AH,CW,F,NAV,AZ){const p=o.pts||[];
+ if(!p.length){s.addText('Sem IPS no período',{x:0.5,y:Y0+1,w:CW,h:0.6,fontFace:F,fontSize:16,color:'8A8F99',align:'center'});return;}
  const cats=p.map(x=>String(x.tip).replace(/^(\d{2}\/\d{2})\/\d{4}$/,'$1')),tn=p.reduce((t,x)=>t+x.n,0),md=p.reduce((t,x)=>t+x.v*x.n,0)/(tn||1),mn=Math.max(0,Math.min(50,Math.floor(Math.min(...p.map(x=>x.v))/10)*10));
- const ips={type:P.charts.LINE,data:[{name:'IPS %',labels:cats,values:p.map(x=>+x.v.toFixed(1))}],options:{chartColors:['2552C0'],lineSize:3,lineDataSymbol:'circle',lineDataSymbolSize:10,showValue:true,dataLabelPosition:'t',dataLabelColor:'0B2257',dataLabelFontBold:true,dataLabelFontSize:12,dataLabelFormatCode:'0'}};
- const ref={type:P.charts.LINE,data:[{name:'Meta 95%',labels:cats,values:cats.map(()=>95)},{name:`Média ${fmtN(md,1)}%`,labels:cats,values:cats.map(()=>+md.toFixed(1))}],options:{chartColors:['1F8F3A','9DB7EA'],lineSize:2,lineDash:'dash',lineDataSymbol:'none',showValue:false}};
- s.addChart([ips,ref],{x:0.4,y:Y0,w:CW+0.1,h:AH,valAxisMinVal:mn,valAxisMaxVal:100,valAxisMajorUnit:10,valAxisLabelFontSize:10,valAxisLabelColor:'97A1B9',catAxisLabelFontSize:cats.length>16?9:11,catAxisLabelColor:'5B6478',valGridLine:{color:'EEF1F7',size:0.75},catGridLine:{style:'none'},valAxisLineShow:false,showLegend:true,legendPos:'b',legendFontSize:11,legendFontFace:F});}
-function pptTabela(P,s,D,Y0,AH,CW,F,NAV){const cols=D.cols||[],all=D.rows||[],lng=all.slice(0,12).some(r=>r.some(v=>String(v??'').length>28)),lim=lng?7:12,rows=all.slice(0,lim);
- if(!cols.length||!rows.length){s.addText('Sem dados no período',{x:0.45,y:Y0+1,w:CW,h:0.6,fontFace:F,fontSize:16,color:'7D89A6',align:'center'});return;}
+ const ips={type:P.charts.LINE,data:[{name:'IPS %',labels:cats,values:p.map(x=>+x.v.toFixed(1))}],options:{chartColors:[AZ],lineSize:3,lineDataSymbol:'circle',lineDataSymbolSize:10,showValue:true,dataLabelPosition:'t',dataLabelColor:NAV,dataLabelFontBold:true,dataLabelFontSize:12,dataLabelFormatCode:'0'}};
+ const ref={type:P.charts.LINE,data:[{name:'Meta 95%',labels:cats,values:cats.map(()=>95)},{name:`Média ${fmtN(md,1)}%`,labels:cats,values:cats.map(()=>+md.toFixed(1))}],options:{chartColors:['5E8F00','9DB7EA'],lineSize:2,lineDash:'dash',lineDataSymbol:'none',showValue:false}};
+ s.addChart([ips,ref],{x:0.4,y:Y0,w:CW+0.15,h:AH,valAxisMinVal:mn,valAxisMaxVal:100,valAxisMajorUnit:10,valAxisLabelFontSize:10,valAxisLabelColor:'8A8F99',catAxisLabelFontSize:cats.length>16?9:11,catAxisLabelColor:'5F6B7D',valGridLine:{color:'EEF0F3',size:0.75},catGridLine:{style:'none'},valAxisLineShow:false,showLegend:true,legendPos:'b',legendFontSize:11,legendFontFace:F,legendColor:'5F6B7D'});}
+function pptLista(P,s,D,Y0,AH,CW,F,NAV,AZ){const cols=D.cols||[],all=D.rows||[],rows=all.slice(0,6),fmt=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?fData(v):String(v??'');
+ const sh={type:'outer',color:AZ,opacity:0.12,blur:8,offset:2,angle:90},cw=(CW-0.25)/2,ch=(AH-0.4)/3;
+ rows.forEach((r,i)=>{const x=0.5+(i%2)*(cw+0.25),y=Y0+Math.floor(i/2)*(ch+0.2);
+  s.addShape(P.ShapeType.roundRect,{x,y,w:cw,h:ch,fill:{color:'FFFFFF'},line:{color:'E6ECF7',width:0.75},rectRadius:0.1,shadow:sh});s.addShape(P.ShapeType.rect,{x,y:y+0.2,w:0.06,h:ch-0.4,fill:{color:'95D324'},line:{type:'none'}});
+  const idx=cols.map((c,j)=>j),lj=idx.slice(1).sort((p,q)=>String(r[q]??'').length-String(r[p]??'').length)[0],cur=idx.filter(j=>j>0&&j!==lj&&String(r[j]??'').trim()&&String(r[j]??'').length<=30);
+  s.addText(fmt(r[0]).toUpperCase(),{x:x+0.25,y:y+0.12,w:cw-0.45,h:0.24,fontFace:'Montserrat',fontSize:8.5,bold:true,color:'5E8F00',charSpacing:2,margin:0});
+  s.addText(cur.slice(0,2).map(j=>fmt(r[j])).join(' · '),{x:x+0.25,y:y+0.36,w:cw-0.45,h:0.3,fontFace:'Montserrat',fontSize:11.5,bold:true,color:NAV,margin:0,fit:'shrink'});
+  s.addText([{text:(cols[lj]||'')+': ',options:{bold:true,color:AZ}},{text:fmt(r[lj])}],{x:x+0.25,y:y+0.7,w:cw-0.45,h:ch-0.82,fontFace:F,fontSize:11,color:'5F6B7D',margin:0,valign:'top',fit:'shrink'});});
+ if(all.length>6)s.addText(`Mostrando 6 de ${all.length} · lista completa no Excel do painel`,{x:0.5,y:6.62,w:CW,h:0.2,fontFace:F,fontSize:9,color:'8A8F99',align:'right',margin:0});}
+function pptTabela(P,s,D,Y0,AH,CW,F,NAV,AZ){const cols=D.cols||[],all=D.rows||[],lng=all.slice(0,12).some(r=>r.some(v=>String(v??'').length>28)),lim=12,rows=all.slice(0,lim);if(lng)return pptLista(P,s,D,Y0,AH,CW,F,NAV,AZ);
+ if(!cols.length||!rows.length){s.addText('Sem dados no período',{x:0.5,y:Y0+1,w:CW,h:0.6,fontFace:F,fontSize:16,color:'8A8F99',align:'center'});return;}
  const num=cols.map((_,j)=>rows.every(r=>typeof r[j]==='number'||r[j]===''||r[j]==null));
  const fmt=v=>typeof v==='number'?fmtN(v,v%1?1:0):/^\d{4}-\d{2}-\d{2}$/.test(String(v))?fData(v):String(v??'');
- const t=[cols.map((c,j)=>({text:String(c),options:{bold:true,color:'FFFFFF',fill:{color:NAV},align:num[j]?'right':'left'}})),...rows.map((r,i)=>cols.map((_,j)=>({text:fmt(r[j]),options:{fill:{color:i%2?'F6F8FC':'FFFFFF'},align:num[j]?'right':'left',bold:j===0}})))];
- s.addTable(t,{x:0.45,y:Y0,w:CW,fontFace:F,fontSize:lng?10:cols.length>7?9.5:rows.length>10?10.5:12,color:'1C2540',border:{type:'solid',pt:0.5,color:'E3E9F5'},margin:0.06,autoPage:false});
- if(all.length>lim)s.addText(`Mostrando ${lim} de ${all.length} · lista completa no Excel do painel`,{x:0.45,y:6.98,w:CW,h:0.12,fontFace:F,fontSize:8.5,color:'97A1B9',align:'right',margin:0});}
-function pptAcoes(P,s,venc,Y0,AH,CW,F,NAV){
- if(!venc||!venc.length){s.addText('Nenhuma ação vencida',{x:0.45,y:Y0+1.5,w:CW,h:0.8,fontFace:F,fontSize:24,bold:true,color:'1F8F3A',align:'center'});return;}
- const cel=(text,i,o={})=>({text:String(text??''),options:{...o,fill:{color:i%2?'F6F8FC':'FFFFFF'}}});
- const t=[['Atraso','Ação','Local','Responsável','Prazo'].map(c=>({text:c,options:{bold:true,color:'FFFFFF',fill:{color:NAV}}})),...venc.map((x,i)=>[
-  cel(`${difDias(x.ac.prazo,hoje())} dias`,i,{bold:true,color:'C93434'}),cel(x.ac.oque,i,{bold:true}),cel(x.ac.local,i),cel(nomeC(String(x.ac.resp||'—').split(' – ')[0]),i),cel(fData(x.ac.prazo)||'—',i)])];
- s.addTable(t,{x:0.45,y:Y0,w:CW,colW:[0.95,3.3,2.45,1.35,1.0],fontFace:F,fontSize:venc.length>8?10:11.5,color:'1C2540',border:{type:'solid',pt:0.5,color:'E3E9F5'},margin:0.06,autoPage:false});}
+ const t=[cols.map((c,j)=>({text:String(c),options:{bold:true,color:'FFFFFF',fill:{color:AZ},align:num[j]?'right':'left',fontFace:'Montserrat',fontSize:lng||cols.length>7?8.5:10}})),...rows.map((r,i)=>cols.map((_,j)=>({text:fmt(r[j]),options:{fill:{color:i%2?'F7F8FA':'FFFFFF'},align:num[j]?'right':'left',bold:j===0,color:j===0?AZ:NAV}})))];
+ s.addTable(t,{x:0.5,y:Y0,w:CW,fontFace:F,fontSize:lng?10:cols.length>7?9.5:rows.length>10?10.5:12,color:NAV,border:{type:'solid',pt:0.5,color:'DDE2EA'},margin:0.07,autoPage:false});
+ if(all.length>lim)s.addText(`Mostrando ${lim} de ${all.length} · lista completa no Excel do painel`,{x:0.5,y:6.62,w:CW,h:0.2,fontFace:F,fontSize:9,color:'8A8F99',align:'right',margin:0});}
+function pptAcoes(P,s,venc,Y0,AH,X,CW,F,NAV,AZ){
+ if(!venc||!venc.length){s.addText('Nenhuma ação vencida no período',{x:X,y:Y0+2,w:CW,h:0.8,fontFace:'Montserrat',fontSize:22,bold:true,color:'5E8F00',align:'center'});return;}
+ const cel=(text,i,o={})=>({text:String(text??''),options:{...o,fill:{color:i%2?'F7F8FA':'FFFFFF'}}});
+ const t=[['Atraso','Ação','Local','Responsável','Prazo'].map(c=>({text:c,options:{bold:true,color:'FFFFFF',fill:{color:AZ},fontFace:'Montserrat',fontSize:10}})),...venc.map((x,i)=>[
+  cel(`${difDias(x.ac.prazo,hoje())} dias`,i,{bold:true,color:'C93434'}),cel(x.ac.oque,i,{bold:true,color:NAV}),cel(x.ac.local,i),cel(nomeC(String(x.ac.resp||'—').split(' – ')[0]),i),cel(fData(x.ac.prazo)||'—',i)])];
+ s.addTable(t,{x:X,y:Y0,w:CW,colW:[0.9,3.2,2.35,1.3,0.88],fontFace:F,fontSize:venc.length>8?10:11.5,color:'5F6B7D',border:{type:'solid',pt:0.5,color:'DDE2EA'},margin:0.07,autoPage:false});}
 /* ------------------------------ Arquivos: salvar / compartilhar ------------------------------ */
 async function baixarArquivo(blob,nome){
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -2763,7 +2814,13 @@ function pOrientacao({regs,prev,B}){
 
 /* ------------------------------ Ranking ------------------------------ */
 const RKPERS=[['sem','Semana atual'],['semAnt','Semana anterior'],['ciclo','Mês atual'],['cicloAnt','Mês anterior']];
-const rkGrupos=()=>((S.metas&&S.metas.rankings)||[]).filter(g=>g&&g.funcoes&&g.funcoes.length);
+function metasCompletar(M){if(!M)return M;const F=M.funcoes||{};
+ if(!(M.rankings&&M.rankings.length)){const o={};Object.entries(F).forEach(([f,v])=>{if(v&&v.rk)(o[v.rk]=o[v.rk]||[]).push(f);});const r=Object.entries(o).map(([nome,funcoes])=>({nome,funcoes}));
+  if(r.length)M.rankings=r;else if(S.metasExtra&&S.metasExtra.rankings)M.rankings=S.metasExtra.rankings.map(g=>({nome:g.nome,funcoes:(g.funcoes||[]).filter(f=>F[f])})).filter(g=>g.funcoes.length);}
+ if(!(M.grupos&&M.grupos.length)){const o={};Object.entries(F).forEach(([f,v])=>{if(v&&v.gid)(o[v.gid]=o[v.gid]||[]).push(f);});const g=Object.values(o).filter(x=>x.length>1);
+  if(g.length)M.grupos=g;else if(S.metasExtra&&S.metasExtra.grupos)M.grupos=S.metasExtra.grupos.map(x=>x.filter(f=>F[f])).filter(x=>x.length>1);}
+ return M;}
+const rkGrupos=()=>((metasCompletar(S.metas)||{}).rankings||[]).filter(g=>g&&g.funcoes&&g.funcoes.length);
 const rkNomeDemais='Demais funções';
 function rkFiltro(grp){const G=rkGrupos();if(grp===undefined||grp===null||!G.length)return ()=>true;const fn=p=>String(p.funcao||'').toUpperCase();
  if(grp===''){const todos=new Set(G.flatMap(g=>g.funcoes));return p=>!todos.has(fn(p));}const g=G[+grp];if(!g)return ()=>true;const st=new Set(g.funcoes);return p=>st.has(fn(p));}
@@ -2782,7 +2839,7 @@ function podioHTML(ordem,R,grupo){
  const coroa=`<svg class="pc-cr" viewBox="0 0 64 40"><defs><linearGradient id="pgc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#e2a400"/></linearGradient></defs><path d="M4 34 L8 8 L22 22 L32 4 L42 22 L56 8 L60 34 Z" fill="url(#pgc)" stroke="#9a6a00" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="3.5" fill="#fff3c4"/><circle cx="32" cy="4" r="3.5" fill="#fff3c4"/><circle cx="56" cy="8" r="3.5" fill="#fff3c4"/></svg>`;
  return `<div class="pod">
   <img class="pod-wm" src="${ASSET.simbB}" alt="" aria-hidden="true"><div class="pod-sp"></div><div class="pod-st"></div>
-  <div class="pod-h"><span>${ic('trophy')} Pódio${grupo?' · '+h(grupo):''}</span><small>${fData(R.a)} a ${fData(R.b)} · meta ${R.chave==='sem'?'semanal':'mensal'}</small></div>
+  <div class="pod-h"><span>${ic('trophy')} Ranking – Campeões da Prevenção${grupo?' · '+h(grupo):''}</span><small>${fData(R.a)} a ${fData(R.b)} · meta ${R.chave==='sem'?'semanal':'mensal'}</small></div>
   <div class="pod-g">${ordem.map(l=>{const m=MED[l.pos];return `<div class="pc pc${l.pos}" style="--m1:${m[0]};--m2:${m[1]};--m3:${m[2]}">
    <div class="pc-top">
     <div class="pc-av">${l.pos===1?coroa:''}${anelP(l)}<span class="pc-in">${iniciais(l.p.nome)}</span><span class="pc-md">${l.pos}º</span></div>
@@ -2813,20 +2870,23 @@ function vRanking(){
 /* ------------------------------ Metas (cadastro) ------------------------------ */
 function gradeMeta(g,k,o){return `<table class="tb mt"><tr><th>Documento</th><th class="n">Semanal</th><th class="n">Mensal</th></tr>${TIPOS_META.map(t=>`<tr><td><span class="dotc" style="background:${DOCS[t].hex}"></span>${DOCS[t].curto}</td>${['sem','men'].map(per=>`<td class="n"><input type="number" min="0" inputmode="numeric" class="minp" data-mg="${g}" data-mk="${h(k)}" data-mp="${per}" data-mt="${t}" value="${(o&&o[per]&&o[per][t])||''}" placeholder="0"></td>`).join('')}</tr>`).join('')}
  <tr class="tt"><td>Total</td><td class="n">${somaMeta(o&&o.sem)}</td><td class="n">${somaMeta(o&&o.men)}</td></tr></table>`;}
-function metasParaEdicao(M){const E=JSON.parse(JSON.stringify(M||METAS_VAZIA()));E.funcoes=E.funcoes||{};E.pessoas=E.pessoas||{};const usado=new Set();E.gr=[];
+function metasParaEdicao(M){const E=JSON.parse(JSON.stringify(metasCompletar(M?JSON.parse(JSON.stringify(M)):null)||METAS_VAZIA()));E.funcoes=E.funcoes||{};E.pessoas=E.pessoas||{};const usado=new Set();E.gr=[];
  (E.grupos||[]).forEach(g=>{const fs=(g||[]).filter(f=>E.funcoes[f]&&!usado.has(f));if(!fs.length)return;fs.forEach(f=>usado.add(f));const o=E.funcoes[fs[0]];E.gr.push({f:fs,sem:{...(o.sem||{})},men:{...(o.men||{})}});});
  Object.keys(E.funcoes).sort().forEach(f=>{if(!usado.has(f))E.gr.push({f:[f],sem:{...(E.funcoes[f].sem||{})},men:{...(E.funcoes[f].men||{})}});});
  (E.rankings||[]).forEach(rg=>{const st=new Set(rg.funcoes||[]);const g=E.gr.map(g=>({g,n:g.f.filter(f=>st.has(f)).length})).sort((x,y)=>y.n-x.n)[0];if(g&&g.n&&!g.g.rk){g.g.rk=true;g.g.nome=rg.nome||'';}});return E;}
-function sincFuncoes(E){E.gr=(E.gr||[]).filter(g=>g&&g.f&&g.f.length);E.funcoes={};E.gr.forEach(g=>g.f.forEach(f=>{E.funcoes[f]={sem:{...g.sem},men:{...g.men}};}));E.grupos=E.gr.filter(g=>g.f.length>1).map(g=>g.f.slice());E.rankings=E.gr.filter(g=>g.rk).map((g,i)=>({nome:String(g.nome||'').trim()||('Grupo '+(i+1)),funcoes:g.f.slice()}));}
+function sincFuncoes(E){E.gr=(E.gr||[]).filter(g=>g&&g.f&&g.f.length);E.funcoes={};E.gr.forEach((g,gi)=>g.f.forEach(f=>{E.funcoes[f]={sem:{...g.sem},men:{...g.men}};if(g.f.length>1)E.funcoes[f].gid='g'+(gi+1);if(g.rk)E.funcoes[f].rk=String(g.nome||'').trim()||('Grupo '+(gi+1));}));E.grupos=E.gr.filter(g=>g.f.length>1).map(g=>g.f.slice());E.rankings=E.gr.filter(g=>g.rk).map(g=>({nome:E.funcoes[g.f[0]].rk,funcoes:g.f.slice()}));}
 const mtPes=f=>(S.cadastro||[]).filter(p=>p.ativo!==false&&String(p.funcao||'').toUpperCase()===f).length;
 function mtTira(E,f){E.gr.forEach(g=>{g.f=g.f.filter(x=>x!==f);});E.gr=E.gr.filter(g=>g.f.length);}
 function vMetas(){
  if(!S.metasEdit)S.metasEdit=metasParaEdicao(S.metas);if(!S.metasEdit.gr)S.metasEdit=metasParaEdicao(S.metasEdit);sincFuncoes(S.metasEdit);S.mtSel=S.mtSel||[];
  const E=S.metasEdit,funcoes=[...new Set(S.cadastro.filter(p=>p.ativo!==false).map(p=>String(p.funcao||'').toUpperCase()).filter(Boolean))].sort();
+ const nz=M=>{const x=JSON.parse(JSON.stringify(M||{}));const z={padrao:x.padrao||{},funcoes:x.funcoes||{},pessoas:x.pessoas||{},rk:(x.rankings||[]).map(g=>g.nome+':'+g.funcoes.slice().sort().join('|')).sort()};const cl=o=>{if(o){delete o.gid;delete o.rk;}['sem','men'].forEach(p=>{const q=(o||{})[p]||{};Object.keys(q).forEach(t=>{if(!(+q[t]))delete q[t];});});return o;};cl(z.padrao);Object.values(z.funcoes).forEach(cl);Object.values(z.pessoas).forEach(cl);return JSON.stringify(z,Object.keys(z).sort());};
+ const sujo=nz(E)!==nz(metasCompletar(S.metas?JSON.parse(JSON.stringify(S.metas)):METAS_VAZIA()));
  const pend=S.regs.some(r=>r.tipo==='METAS'&&r.status==='pendente');
  const quem=S.cadastro.filter(p=>p.ativo!==false).map(p=>{const m=(()=>{const bk=S.metas;S.metas=E;const x=metaDe(p);S.metas=bk;return x;})();return {p,m};});
  return `<div class="info">${ic('target')} Defina quantos lançamentos cada colaborador deve fazer. <b>Semanal</b> = segunda a domingo. <b>Mensal</b> = mês do calendário (dia 1 ao último dia do mês). A meta mais específica vale: <b>individual</b> → <b>por função</b> → <b>padrão</b>. Marque <b>Ranking separado</b> numa meta de funções para elas terem um ranking só delas. Administradores só têm meta se você definir individualmente.</div>
  ${pend?`<div class="aviso">${ic('clock')}<div>Alteração de metas aguardando envio ao servidor.</div></div>`:''}
+ ${sujo?`<div class="mt-sujo">${ic('alert')}<div class="f1"><b>Alterações ainda não salvas</b><small>O ranking e as metas só mudam depois de salvar.</small></div><button class="btn sec sm" data-act="mt-desfazer">Desfazer</button><button class="btn vd sm" data-act="mt-salvar">${ic('save')} Salvar metas</button></div>`:''}
  <div class="grid-p">
   <div class="card c4"><h2>${ic('users')} Meta padrão</h2><p class="muted" style="margin-top:-4px">Vale para todos os lançadores sem meta por função ou individual.</p>${gradeMeta('padrao','',E.padrao)}</div>
   <div class="card c8"><h2>${ic('wrench')} Metas por função</h2>
@@ -2835,7 +2895,7 @@ function vMetas(){
    <div class="row mt-acts"><button class="btn sm" data-act="mt-cria" ${S.mtSel.length?'':'disabled'}>${ic('plus')} ${S.mtSel.length?`Criar meta para ${S.mtSel.length} ${S.mtSel.length===1?'função':'funções'}`:'Criar meta (marque as funções)'}</button><button class="btn ghost sm" data-act="mt-sel-sem">Marcar as sem meta</button>${S.mtSel.length?`<button class="btn ghost sm" data-act="mt-sel-limpa">Limpar seleção</button>`:''}<span class="tiny f1" style="text-align:right">${S.mtSel.length?S.mtSel.reduce((a,f)=>a+mtPes(f),0)+' pessoa(s) marcada(s)':'<i class="mt-dot"></i> já tem meta · número = pessoas'}</span></div>
    <div class="mgrid">${E.gr.map((g,i)=>`<div class="mbox"><div class="mt-gh"><div class="mt-gf">${g.f.map(f=>`<span class="mt-tag">${h(tc(f))}<button data-act="mt-gf-rm" data-i="${i}" data-f="${h(f)}" title="Tirar desta meta">✕</button></span>`).join('')}</div><button class="btn ghost sm" style="color:var(--err)" data-act="mt-rm" data-g="gr" data-k="${i}" title="Remover esta meta">${ic('trash')}</button></div>
      <div class="row" style="gap:8px;margin:2px 0 8px"><span class="tiny f1">${g.f.reduce((a,f)=>a+mtPes(f),0)} pessoa(s)${g.f.length>1?' · '+g.f.length+' funções com a mesma meta':''}</span><select class="mt-add" data-gadd="${i}"><option value="">+ função</option>${funcoes.filter(f=>!g.f.includes(f)).map(f=>`<option value="${h(f)}">${h(tc(f))}</option>`).join('')}</select></div>
-     <div class="mt-rk${g.rk?' on':''}"><label><input type="checkbox" data-grk="${i}" ${g.rk?'checked':''}> ${ic('trophy')} Ranking separado</label>${g.rk?`<input type="text" data-gnome="${i}" value="${h(g.nome||'')}" placeholder="Nome do ranking (ex.: Liderança)" maxlength="40">`:'<span class="tiny">estas funções disputam só entre elas</span>'}</div>
+     <div class="mt-rk${g.rk?' on':''}"><label><input type="checkbox" data-grk="${i}" ${g.rk?'checked':''}> ${ic('trophy')} Ranking separado</label>${g.rk?`<input type="text" data-gnome="${i}" value="${h(g.nome||'')}" placeholder="Nome do ranking (ex.: Liderança)" maxlength="40">`:'<span class="tiny">estas funções disputam só entre elas</span>'}${g.rk?'<span class="tiny" style="flex-basis:100%">Depois toque em <b>Salvar metas</b> — o ranking separado aparece na tela Ranking.</span>':''}</div>
      ${gradeMeta('gr',i,g)}</div>`).join('')||'<div class="muted">Nenhuma meta por função. Ex.: marque Técnico de Segurança e Técnica de Segurança e crie uma meta com mais IPS.</div>'}</div></div>
   <div class="card c12"><h2>${ic('user')} Metas individuais</h2>
    <div class="row" style="margin-bottom:12px"><select id="mtPes" class="f1"><option value="">Adicionar colaborador…</option>${S.cadastro.filter(p=>p.ativo!==false&&!E.pessoas[p.matricula]).map(p=>`<option value="${h(p.matricula)}">${h(p.nome)} – ${h(p.matricula)}</option>`).join('')}</select><button class="btn sm" data-act="mt-add-p">${ic('plus')} Adicionar</button></div>
@@ -2849,7 +2909,7 @@ async function salvarMetas(){
  const rec={id:uuid(),tipo:'METAS',status:'pendente',deviceId:S.deviceId,criadoEm:Date.now(),autor:{matricula:S.user.matricula,nome:S.user.nome,funcao:S.user.funcao,turno:S.user.turno},dados:E,resumo:'Atualização de metas',dataDoc:hoje(),auth:S.auth};
  const linha=(g,k,o)=>({'Atualizado em':new Date().toISOString(),'Por':S.user.nome,'Tipo de meta':g,'Função / Colaborador':k,...Object.fromEntries(TIPOS_META.flatMap(t=>[[`${DOCS[t].sigla} semanal`,(o.sem||{})[t]||0],[`${DOCS[t].sigla} mensal`,(o.men||{})[t]||0]]))});
  rec.planilhas={'Metas':[linha('Padrão','Todos',E.padrao),...Object.entries(E.funcoes).map(([f,o])=>linha((E.grupos||[]).some(g=>g.includes(f))?'Grupo de funções':'Função',f,o)),...Object.entries(E.pessoas).map(([m,o])=>linha('Individual',m,o))]};
- await novoRegistro(rec,'MET');await recarregarRegs();S.metas=JSON.parse(JSON.stringify(E));await setMeta('metas',S.metas);S.metasEdit=null;S.mtSel=[];toast('Metas salvas','ok');render();sincronizar();}
+ await novoRegistro(rec,'MET');await recarregarRegs();S.metas=JSON.parse(JSON.stringify(E));await setMeta('metas',S.metas);S.metasExtra={rankings:E.rankings||[],grupos:E.grupos||[]};await setMeta('metasExtra',S.metasExtra);S.metasEdit=null;S.mtSel=[];toast('Metas salvas','ok');render();sincronizar();}
 
 /* ------------------------------ Pendências ------------------------------ */
 function montarPessoas(){
@@ -3242,7 +3302,7 @@ async function init(){
   S.cfg=Object.assign(S.cfg,await getMeta('cfg',{}));
   try{const q=new URLSearchParams(location.search),s=q.get('s'),k=q.get('k');let mud=false;if(s&&/^https:\/\//.test(s)&&(!S.cfg.apiUrl||S.cfg.apiUrl===s)){S.cfg.apiUrl=s;mud=true;}if(k&&(!S.cfg.key||S.cfg.apiUrl===s)){S.cfg.key=k;mud=true;}{const u=q.get('u');if(u&&S.cfg.apiUrl===s&&u!==S.cfg.unidade){S.cfg.unidade=u.slice(0,60);mud=true;}}if(mud)await setMeta('cfg',S.cfg);if(s||k||q.get('u'))history.replaceState(null,'',location.pathname);}catch(e){}
   S.user=await getMeta('user',null);S.auth=await getMeta('auth',null);S.cadastro=await getMeta('cadastro',[]);S.hist=await getMeta('hist',{});S.lastSync=await getMeta('lastSync',null);
-  S.rascunho=await getMeta('rascunho',null);S.seq=await getMeta('seq',0);S.metas=await getMeta('metas',null);S.tema=await getMeta('tema','claro');document.body.dataset.tema=S.tema;S.locais=await getMeta('locais',[]);S.meusSrv=await getMeta('meusSrv',null);S.lidos=await getMeta('avisosLidos',[]);S.notificados=await getMeta('notificados',[]);S.lembrete=await getMeta('lembrete','07:30');S.lembreteEm=await getMeta('lembreteEm','');S.cmodo='doc';
+  S.rascunho=await getMeta('rascunho',null);S.seq=await getMeta('seq',0);S.metas=await getMeta('metas',null);S.metasExtra=await getMeta('metasExtra',null);S.tema=await getMeta('tema','claro');document.body.dataset.tema=S.tema;S.locais=await getMeta('locais',[]);S.meusSrv=await getMeta('meusSrv',null);S.lidos=await getMeta('avisosLidos',[]);S.notificados=await getMeta('notificados',[]);S.lembrete=await getMeta('lembrete','07:30');S.lembreteEm=await getMeta('lembreteEm','');S.cmodo='doc';
   if(window.DEMO_INIT)await window.DEMO_INIT();
   const rest=await restaurarEspelho();await recarregarRegs();
   const mx=Math.max(0,...S.regs.filter(r=>r.deviceId===S.deviceId).map(r=>r.seq||0));if(mx>S.seq){S.seq=mx;await setMeta('seq',mx);}
