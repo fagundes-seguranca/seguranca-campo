@@ -1327,7 +1327,7 @@ body[data-tema=escuro] .rkx-s{border-color:color-mix(in srgb,var(--k) 45%,transp
    o servidor (Google Apps Script) confirma o recebimento.
    Perfis: LANÇADOR (só lança) e ADMINISTRADOR (vê tudo).
    ===================================================================== */
-const APP_VERSION='5.5.2';
+const APP_VERSION='5.5.3';
 const TURNOS=['A','B','C','ADM'];
 const PERFIS=['LANÇADOR','ADMINISTRADOR'];
 
@@ -1754,6 +1754,7 @@ function minhasMetasHTML(){
 
 /* ------------------------------ Novidades (histórico de versões) ------------------------------ */
 const CHANGELOG=[
+ {v:'5.5.3',data:'2026-12-12',itens:[['target','Meta do mês mais clara','O anel “Meta do mês” mostra embaixo quantos lançamentos foram feitos da meta da equipe (que dá o %) e quantas pessoas já bateram 100%.']]},
  {v:'5.5.2',data:'2026-12-12',itens:[['eye','Modo escuro revisado','Todas as telas conferidas no modo escuro: números, barras, botões, calendário, metas, ranking, pódio, listas e formulários com contraste certo. Os slides da apresentação continuam claros.']]},
  {v:'5.5.1',data:'2026-12-12',itens:[['trophy','Ranking: Top 10','A classificação mostra o Top 10; “Ver todos” abre o restante. Linhas novas com iniciais, barra por documento, atingimento colorido e situação (Meta batida, Perto da meta, Em andamento, Abaixo).']]},
  {v:'5.5.0',data:'2026-12-12',itens:[
@@ -2760,7 +2761,7 @@ function heroPainel({a,b,m,atG,comMeta,ab,venc,regs,B}){
  return `<div class="hero"><svg class="hero-w" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,160 C220,90 380,210 620,140 C840,78 980,170 1200,110 L1200,220 L0,220 Z" fill="rgba(149,211,36,.10)"/><path d="M0,190 C260,130 420,230 700,170 C920,122 1040,200 1200,150 L1200,220 L0,220 Z" fill="rgba(255,255,255,.06)"/></svg>
  <div class="hero-tx"><span class="hero-k">${ic('chart')} Painel gerencial · ${h(mes)}</span><h2>${sd}, ${h(tc(primeiro(S.user?S.user.nome:'')))}!</h2><p>${fData(a)} a ${fData(b)} · ${S.fTurno?'Turno '+S.fTurno:'todos os turnos'} · ${h(S.cfg.unidade||'')}</p>
   <div class="hero-ch"><span><b>${m.pessoas}</b>pessoas observadas</span><span><b>${lanc}${tot?`<small>/${tot}</small>`:''}</b>lançadores ativos</span><span><b>${nm}<small>/${nu}</small></b>${B.sem?'semanas':'dias'} na meta</span><span><b>${m.ips==null?'—':fmtN(m.ips,1)+'%'}</b>IPS ${m.ips==null?'':classeIPS(m.ips).toLowerCase()}</span></div></div>
- <div class="hero-an">${anel(atG,'#95d324','Meta do mês',atG==null?'—':fmtN(atG,0)+'%',`${comMeta.filter(l=>l.at>=100).length} de ${comMeta.length} na meta`)}${anel(m.ips,'#6fb1ff','IPS médio',m.ips==null?'—':fmtN(m.ips,0)+'%',m.ips!=null?classeIPS(m.ips):'sem IPS')}</div></div>`;}
+ <div class="hero-an">${anel(atG,'#95d324','Meta do mês',atG==null?'—':fmtN(atG,0)+'%',(()=>{const sm=comMeta.reduce((q,l)=>q+l.mt,0),sr=Math.round(comMeta.reduce((q,l)=>q+l.mt*(l.at||0)/100,0));return `${sr} de ${sm} lançamentos da meta<br>${comMeta.filter(l=>l.at>=100).length} de ${comMeta.length} pessoas já bateram`;})())}${anel(m.ips,'#6fb1ff','IPS médio',m.ips==null?'—':fmtN(m.ips,0)+'%',m.ips!=null?classeIPS(m.ips):'sem IPS')}</div></div>`;}
 function heroDoc(tipo,{a,b,regs,B},extra){const D=DOCS[tipo],rk=rankData('ciclo'),cm=rk.linhas.filter(l=>+((l.meta||{})[tipo]||0)>0);
  const mt=cm.reduce((q,l)=>q+ +(l.meta[tipo]||0),0),re=cm.reduce((q,l)=>q+Math.min(+(l.real[tipo]||0),+l.meta[tipo]),0),at=mt?re/mt*100:null,bat=cm.filter(l=>(l.real[tipo]||0)>=+l.meta[tipo]).length;
  const tt=B.bk.map(()=>0);regs.forEach(r=>{const i=B.idx(r.d);if(i>=0)tt[i]++;});const nd=tt.filter(v=>v>0).length,mel=tt.reduce((bi,v,i)=>v>tt[bi]?i:bi,0),lanc=new Set(regs.map(r=>r.m)).size;
@@ -2768,7 +2769,7 @@ function heroDoc(tipo,{a,b,regs,B},extra){const D=DOCS[tipo],rk=rankData('ciclo'
  return `<div class="hero hero-d" style="--c:${D.hex}"><svg class="hero-w" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0,160 C220,90 380,210 620,140 C840,78 980,170 1200,110 L1200,220 L0,220 Z" fill="rgba(255,255,255,.07)"/></svg>
  <div class="hero-tx"><span class="hero-k">${ic(D.ic)} ${h(D.sigla||'')} · ${h(D.codigo||'')}</span><h2>${h(D.nome)}</h2><p>${fData(a)} a ${fData(b)} · ${S.fTurno?'Turno '+S.fTurno:'todos os turnos'}${tipo==='INSPECAO'&&S.fItem?` · item: ${h(S.fItem)}`:''}</p>
   <div class="hero-ch">${ch.map(([v,l])=>`<span><b>${v}</b>${l}</span>`).join('')}</div></div>
- <div class="hero-an">${D.semMeta?`<div class="an an-sm">${ic(D.ic)}<div class="an-x"><span>Documento sem meta</span><small>registro de orientação</small></div></div>`:anel(at,'#b9ec5c','Meta do mês',at==null?'—':fmtN(at,0)+'%',`${bat} de ${cm.length} na meta`)}</div></div>`;}
+ <div class="hero-an">${D.semMeta?`<div class="an an-sm">${ic(D.ic)}<div class="an-x"><span>Documento sem meta</span><small>registro de orientação</small></div></div>`:anel(at,'#b9ec5c','Meta do mês',at==null?'—':fmtN(at,0)+'%',`${re} de ${mt} lançamentos da meta<br>${bat} de ${cm.length} pessoas já bateram`)}</div></div>`;}
 function calorDias(regs,a,b){const nd=difDias(a,b)+1;if(nd>62)return {html:'<div class="muted">Escolha um período de até 2 meses para ver o calendário.</div>',rows:[]};
  const cnt={};regs.forEach(r=>{cnt[r.d]=(cnt[r.d]||0)+1;});const mx=Math.max(1,...Object.values(cnt)),ini=new Date(a+'T12:00:00').getDay(),hj=hoje(),DS=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
  let c='';for(let i=0;i<ini;i++)c+='<i class="cv"></i>';const rows=[];
