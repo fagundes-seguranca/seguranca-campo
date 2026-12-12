@@ -1173,6 +1173,8 @@ body[data-tema=escuro] .sl-x b{color:var(--tx)}body[data-tema=escuro] .sl-i:hove
 .pod{position:relative;overflow:hidden;border-radius:28px;padding:22px 26px 0;margin:4px 0 18px;background:radial-gradient(120% 90% at 50% 0%,#1d4fc4 0%,#0a3fae 35%,#0b2257 80%);box-shadow:0 30px 60px -36px rgba(6,22,58,.8);color:#fff;isolation:isolate}
 .pod-sp{position:absolute;left:50%;top:-40%;width:60%;height:140%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,236,170,.32),rgba(255,236,170,0));z-index:-1;animation:podLuz 5s ease-in-out infinite alternate}
 .pod-st{position:absolute;inset:0;z-index:-1;opacity:.55;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 64%,#cfe0ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 84% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 52%,#cfe0ff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 92% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 78%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 44% 12%,#fff 50%,transparent 51%);animation:podBrilho 4s ease-in-out infinite alternate}
+.pod-wm{position:absolute;left:50%;top:50%;width:min(560px,62%);transform:translate(-50%,-46%);opacity:.07;z-index:-1;pointer-events:none;filter:drop-shadow(0 0 30px rgba(255,255,255,.25));animation:podWm 9s ease-in-out infinite alternate}
+@keyframes podWm{from{transform:translate(-50%,-46%) scale(1)}to{transform:translate(-50%,-48%) scale(1.04)}}
 .pod-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .pod-h span{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b9ec5c}.pod-h span svg.i{width:17px;height:17px}
 .pod-h small{font-size:12.5px;color:#a9bde6}
@@ -1215,7 +1217,7 @@ body[data-tema=escuro] .sl-x b{color:var(--tx)}body[data-tema=escuro] .sl-i:hove
 @media (prefers-reduced-motion:reduce){.pod *,.pod{animation:none!important}}
 @media(max-width:699px){.pod{padding:16px 10px 0;border-radius:22px}.pod-h small{display:none}.pod-g{gap:6px}.pc-av{width:70px;height:70px;margin-top:16px}.pc1 .pc-av{width:86px;height:86px;margin-top:28px}.pc-in{inset:9px;font-size:17px}.pc1 .pc-in{inset:10px;font-size:21px}.pc-rt,.pc-rv{stroke-width:8}
  .pc-md{min-width:24px;height:24px;font-size:10.5px;border-width:2px}.pc-cr{width:40px;top:-24px}.pc-n,.pc1 .pc-n{font-size:12.5px}.pc-f{display:none}.pc-s{display:none}.pc-s2{display:block}.pc-v{font-size:24px}.pc1 .pc-v{font-size:30px}.pc-s{font-size:10px}.pc-d{display:none}
- .pc1 .pc-step{height:96px}.pc2 .pc-step{height:70px}.pc3 .pc-step{height:52px}.pc-step em{font-size:32px}.pc1 .pc-step em{font-size:42px}.pc3 .pc-step em{font-size:26px}.pc-step small{font-size:8.5px;letter-spacing:.12em}}
+ .pc1 .pc-step{height:96px}.pc2 .pc-step{height:70px}.pc3 .pc-step{height:52px}.pc-step em{font-size:32px}.pc1 .pc-step em{font-size:42px}.pc3 .pc-step em{font-size:26px}.pod-wm{width:92%;opacity:.08}.pc-step small{font-size:8.5px;letter-spacing:.12em}}
 @media print{.pod{background:#0b2257!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pod *{animation:none!important}}
 /* 5.0.1: nada de nome cortado */
 .hb-cl{margin:0!important;padding-left:6px!important;padding-right:6px!important}
@@ -1241,7 +1243,7 @@ body[data-tema=escuro] .sl-x b{color:var(--tx)}body[data-tema=escuro] .sl-i:hove
    o servidor (Google Apps Script) confirma o recebimento.
    Perfis: LANÇADOR (só lança) e ADMINISTRADOR (vê tudo).
    ===================================================================== */
-const APP_VERSION='5.4.0';
+const APP_VERSION='5.4.1';
 const TURNOS=['A','B','C','ADM'];
 const PERFIS=['LANÇADOR','ADMINISTRADOR'];
 
@@ -1668,6 +1670,7 @@ function minhasMetasHTML(){
 
 /* ------------------------------ Novidades (histórico de versões) ------------------------------ */
 const CHANGELOG=[
+ {v:'5.4.1',data:'2026-12-12',itens:[['trophy','Logo no pódio','Símbolo da Fagundes discreto ao fundo do pódio do Ranking.']]},
  {v:'5.4.0',data:'2026-12-12',itens:[
   ['trophy','Pódio novo','Palco com luz no 1º lugar, degraus de ouro, prata e bronze que sobem, anel com o % da meta em volta de cada colaborador, coroa no campeão e o resultado de cada documento.']]},
  {v:'5.3.0',data:'2026-12-12',itens:[
@@ -2778,7 +2781,7 @@ function podioHTML(ordem,R,grupo){
  const anelP=(l,cor)=>{const r=46,c=2*Math.PI*r,v=Math.min(100,l.at||0);return `<svg class="pc-ring" viewBox="0 0 108 108"><defs><linearGradient id="pg${l.pos}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${MED[l.pos][0]}"/><stop offset="1" stop-color="${MED[l.pos][1]}"/></linearGradient></defs><circle cx="54" cy="54" r="${r}" class="pc-rt"/><circle cx="54" cy="54" r="${r}" class="pc-rv" stroke="url(#pg${l.pos})" style="--L:${(v/100*c).toFixed(1)};--C:${c.toFixed(1)}" stroke-dasharray="${(v/100*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 54 54)"/></svg>`;};
  const coroa=`<svg class="pc-cr" viewBox="0 0 64 40"><defs><linearGradient id="pgc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset="1" stop-color="#e2a400"/></linearGradient></defs><path d="M4 34 L8 8 L22 22 L32 4 L42 22 L56 8 L60 34 Z" fill="url(#pgc)" stroke="#9a6a00" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="8" r="3.5" fill="#fff3c4"/><circle cx="32" cy="4" r="3.5" fill="#fff3c4"/><circle cx="56" cy="8" r="3.5" fill="#fff3c4"/></svg>`;
  return `<div class="pod">
-  <div class="pod-sp"></div><div class="pod-st"></div>
+  <img class="pod-wm" src="${ASSET.simbB}" alt="" aria-hidden="true"><div class="pod-sp"></div><div class="pod-st"></div>
   <div class="pod-h"><span>${ic('trophy')} Pódio${grupo?' · '+h(grupo):''}</span><small>${fData(R.a)} a ${fData(R.b)} · meta ${R.chave==='sem'?'semanal':'mensal'}</small></div>
   <div class="pod-g">${ordem.map(l=>{const m=MED[l.pos];return `<div class="pc pc${l.pos}" style="--m1:${m[0]};--m2:${m[1]};--m3:${m[2]}">
    <div class="pc-top">
