@@ -1221,6 +1221,24 @@ body[data-tema=escuro] .sl-x b{color:var(--tx)}body[data-tema=escuro] .sl-i:hove
  .pc-md{min-width:24px;height:24px;font-size:10.5px;border-width:2px}.pc-cr{width:40px;top:-24px}.pc-n,.pc1 .pc-n{font-size:12.5px}.pc-f{display:none}.pc-s{display:none}.pc-s2{display:block}.pc-v{font-size:24px}.pc1 .pc-v{font-size:30px}.pc-s{font-size:10px}.pc-d{display:none}
  .pc1 .pc-step{height:96px}.pc2 .pc-step{height:70px}.pc3 .pc-step{height:52px}.pc-step em{font-size:32px}.pc1 .pc-step em{font-size:42px}.pc3 .pc-step em{font-size:26px}.pod-wm{width:92%;opacity:.08}.pc-step small{font-size:8.5px;letter-spacing:.12em}}
 @media print{.pod{background:#0b2257!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pod *{animation:none!important}}
+.rkx{padding:6px 12px 8px}
+.rkx-h,.rkx-r{display:grid;grid-template-columns:32px minmax(150px,1.25fr) minmax(190px,1.45fr) minmax(110px,.9fr) 112px;gap:12px;align-items:center}
+.rkx-h{padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7d89a6}.rkx-r{padding:10px;border-radius:16px;transition:background .15s}.rkx-r:hover{background:#f1f5fd}.rkx-r+.rkx-r{border-top:1px solid #eef1f7}
+.rkx-r.top{background:linear-gradient(90deg,#fff8e1,transparent 60%)}.rkx-r.top:hover{background:linear-gradient(90deg,#ffefbf,#f1f5fd 60%)}
+.rkx-p{display:flex;align-items:center;gap:11px;min-width:0}.rkx-p b{display:block;font-size:14px;color:#141c33}.rkx-p small{display:block;font-size:11.5px;color:#97a1b9;overflow-wrap:anywhere}
+.rkx-av{width:38px;height:38px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12.5px;color:#fff;background:linear-gradient(140deg,#5f8ee0,#0a3fae);box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--k) 55%,transparent)}
+.rkx-d{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rkx-c{display:flex;flex-direction:column;gap:3px;min-width:0}.rkx-sg{font-size:10px;font-weight:800;color:#97a1b9;letter-spacing:.05em}
+.rkx-c b{font-size:14px;color:#0b2257}.rkx-c b i{font-style:normal;font-weight:600;color:#97a1b9;font-size:12px}
+.rkx-c em{display:block;height:5px;border-radius:9px;background:#e8eefb;overflow:hidden}.rkx-c em u{display:block;height:100%;border-radius:9px;background:#2552c0}
+.rkx-c.ok b{color:#1f8f3a}.rkx-c.ok em u{background:#1f8f3a}
+.rkx-a{display:flex;flex-direction:column;gap:5px}.rkx-bar{height:9px;border-radius:9px;background:#e8eefb;overflow:hidden}.rkx-bar u{display:block;height:100%;border-radius:9px}
+.rkx-a span{font-size:12px;color:#97a1b9}.rkx-a span b{font-size:15px;margin-right:4px}
+.rkx-s{justify-self:end;text-align:center;font-size:11px;font-weight:800;color:var(--k);background:color-mix(in srgb,var(--k) 12%,#fff);border:1px solid color-mix(in srgb,var(--k) 30%,#fff);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.rk-mais{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 16px 16px;border-top:1px dashed #dfe6f3;margin:0 12px}
+body[data-tema=escuro] .rkx-r.top{background:linear-gradient(90deg,#2a2410,transparent 60%)}body[data-tema=escuro] .rkx-r:hover{background:#16213a}body[data-tema=escuro] .rkx-p b,body[data-tema=escuro] .rkx-c b{color:var(--tx)}body[data-tema=escuro] .rkx-s{background:transparent}
+@media(max-width:980px){.rkx-h,.rkx-r{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);row-gap:8px}.rkx-h{display:none}.rkx-a{grid-column:2}.rkx-s{grid-column:3;justify-self:end}.rkx-d{grid-column:3;grid-row:1}}
+@media(max-width:699px){.rkx{padding:4px 4px 8px}.rkx-r{grid-template-columns:30px minmax(0,1fr) auto;padding:10px 6px}.rkx-d{grid-column:2/-1;grid-row:2}.rkx-a{grid-column:2;grid-row:3}.rkx-s{grid-column:3;grid-row:3;align-self:end}.rkx-p small{font-size:11px}}
 /* 5.0.1: nada de nome cortado */
 .hb-cl{margin:0!important;padding-left:6px!important;padding-right:6px!important}
 .hb .lb{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25;overflow-wrap:anywhere}
@@ -1230,6 +1248,70 @@ body[data-tema=escuro] .sl-x b{color:var(--tx)}body[data-tema=escuro] .sl-i:hove
 .ap-b{padding-left:4px!important;padding-right:4px!important}
 @media(max-width:699px){.htit b{white-space:normal!important;overflow:visible!important;font-size:14px!important;line-height:1.15}}
 @media(max-width:699px){.sl-i{display:grid;grid-template-columns:42px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:center}.sl-av{grid-row:1/3;grid-column:1}.sl-x{grid-column:2;grid-row:1}.sl-i em{grid-column:2;grid-row:2;justify-self:start;font-size:11.5px;padding:4px 10px}.sl-ar{display:none}.sl-ok,.sl-b{grid-column:3;grid-row:1/3}}
+
+/* ===== Modo escuro · revisão completa 5.5.2 ===== */
+body[data-tema=escuro]{--az:#2f6be0;--az2:#8fb0ff;--card:#121a2b;--card2:#17223a;--bd:#223049;--bd2:#2d3c59}
+body[data-tema=escuro] :is(.kpi .v,.hb .vl,.rkx-c b,.c4-res b,.pc-n,.sl-x b,.rkx-p b,.mr2-t b,.ap-ht b){color:#f1f4fa!important}
+body[data-tema=escuro] :is(.hb .tr,.rkx-bar,.rkx-c em,.pbar,.mr2-i .pbar){background:#1f2b45!important}
+body[data-tema=escuro] :is(.hb .hp,.c4-res span,.rkx-c b i,.rkx-a span,.rkx-sg,.tiny,.muted){color:#a9b3c6!important}
+body[data-tema=escuro] .c4-res div{background:var(--card2)!important;border-color:var(--bd)!important}
+body[data-tema=escuro] .seg2{background:var(--card2)!important;border:1px solid var(--bd)!important}
+body[data-tema=escuro] .seg2 button{color:#a9b3c6!important;background:transparent!important}
+body[data-tema=escuro] .seg2 button.at{background:#2552c0!important;color:#fff!important}
+body[data-tema=escuro] .btn.sec{background:var(--card2)!important;color:#cfe0ff!important;border:1px solid var(--bd2)!important}
+body[data-tema=escuro] .btn.ghost,body[data-tema=escuro] a.btn.ghost{color:#8fb0ff!important;background:transparent!important}
+body[data-tema=escuro] .btn.ghost:hover,body[data-tema=escuro] .btn.sec:hover{background:#1c2a47!important}
+body[data-tema=escuro] .sec-t{color:#8fb0ff!important;border-color:var(--bd)!important;background:transparent!important}
+body[data-tema=escuro] .cal-g i{background:var(--card2)!important}
+body[data-tema=escuro] .cal-g i.cv{background:transparent!important}
+body[data-tema=escuro] .cal-g i.cf{background:repeating-linear-gradient(135deg,#131b2e 0 6px,#18223a 6px 12px)!important}
+body[data-tema=escuro] .cal-g i b{color:#e6edff!important}body[data-tema=escuro] .cal-g i span{color:#8e9bb5!important}
+body[data-tema=escuro] .cal-g i.ch{outline-color:#8fb0ff!important}
+body[data-tema=escuro] .cal-leg>i{background:var(--card2)!important}
+body[data-tema=escuro] .pos:not(.p1):not(.p2):not(.p3){background:#1f2b45!important;color:#cfd7e6!important}
+body[data-tema=escuro] .ptabs em{background:#1f2b45!important;color:#cfd7e6!important}
+body[data-tema=escuro] .ptabs button.at em,body[data-tema=escuro] .ptabs .at em{background:rgba(255,255,255,.2)!important;color:#fff!important}
+body[data-tema=escuro] .tag{background:#1f2b45!important;color:#cfd7e6!important}
+body[data-tema=escuro] .tb tr.tt td,body[data-tema=escuro] .tb .tt td,body[data-tema=escuro] .tb .tt th{background:var(--card2)!important;color:#f1f4fa!important}
+body[data-tema=escuro] .mt-rk{background:var(--card2)!important}body[data-tema=escuro] .mt-rk.on{background:#1a2b52!important;box-shadow:inset 3px 0 0 #5b93ff}body[data-tema=escuro] .mt-rk label{color:#e6eaf2!important}
+body[data-tema=escuro] .mt-ch small,body[data-tema=escuro] .rk-tabs button small{background:#1f2b45!important;color:#cfd7e6!important}
+body[data-tema=escuro] .mt-ch.on{background:#2552c0!important;border-color:#2552c0!important;color:#fff!important}
+body[data-tema=escuro] .rk-tabs button.on{background:#2552c0!important;border-color:#2552c0!important}
+body[data-tema=escuro] .rk-mais{border-color:var(--bd)!important}
+body[data-tema=escuro] .ap-info{background:var(--card2)!important;border-color:var(--bd)!important;color:#cfd7e6!important}body[data-tema=escuro] .ap-info b{color:#fff!important}
+body[data-tema=escuro] .nv{color:#9be27a!important}
+body[data-tema=escuro] .rkx-s{background:transparent!important}
+body[data-tema=escuro] .rkx-s[style*="2552c0"]{--k:#8fb0ff}body[data-tema=escuro] .rkx-s[style*="c93434"]{--k:#ff8a8a}body[data-tema=escuro] .rkx-s[style*="1f8f3a"]{--k:#6fdc8c}body[data-tema=escuro] .rkx-s[style*="c98a00"]{--k:#ffc94d}
+body[data-tema=escuro] .rkx-a b[style*="2552c0"]{color:#8fb0ff!important}body[data-tema=escuro] .rkx-a b[style*="c93434"]{color:#ff8a8a!important}body[data-tema=escuro] .rkx-a b[style*="1f8f3a"]{color:#6fdc8c!important}body[data-tema=escuro] .rkx-a b[style*="c98a00"]{color:#ffc94d!important}
+body[data-tema=escuro] nav.bot button.at{color:#8fb0ff!important}
+body[data-tema=escuro] .rkx-av{box-shadow:0 0 0 2px var(--card),0 0 0 4px color-mix(in srgb,var(--k) 55%,transparent)!important}
+body[data-tema=escuro] .mt-sujo b{color:#ffe08a!important}body[data-tema=escuro] .mt-sujo small{color:#e6c56a!important}
+body[data-tema=escuro] .pa-tot b{color:#f1f4fa!important}
+body[data-tema=escuro] .sl-i:hover,body[data-tema=escuro] .rkx-r:hover{background:#18233b!important}
+body[data-tema=escuro] .mr2-h{color:#8fb0ff!important}
+
+body[data-tema=escuro] .sino{background:var(--card2)!important;color:#cfd7e6!important}
+body[data-tema=escuro] .ptabs .pi{background:color-mix(in srgb,var(--c) 22%,#121a2b)!important;color:color-mix(in srgb,var(--c) 55%,#fff)!important}
+body[data-tema=escuro] .gx{background:var(--card2)!important;color:#8fb0ff!important}body[data-tema=escuro] .gx:hover{background:#2552c0!important;color:#fff!important}
+body[data-tema=escuro] .gx-ch{background:var(--card2)!important}
+body[data-tema=escuro] .c4-col.sel,body[data-tema=escuro] .c4-col:hover{background:rgba(255,255,255,.06)!important}
+body[data-tema=escuro] .sl-ok{background:#16301f!important;border-color:#2b5a37!important;color:#7fd99a!important}
+/* slides da apresentação continuam claros no modo escuro */
+body[data-tema=escuro] .ap-sl{--tx:#141c33;--tx2:#5b6478;--tx3:#8a93a6;--card:#fff;--card2:#f4f7fd;--bd:#e3e9f5;--bd2:#d5ddec;--az:#0a3fae;--az2:#2552c0;--trilho:#e8eefb;color:#141c33}
+body[data-tema=escuro] .ap-sl:not(.ap-capa){background:#fff}
+body[data-tema=escuro] .ap-sl :is(.kpi .v,.hb .vl,.c4-res b,.sl-x b,.mr2-t b,.ap-ht b,.cal-g i b,.pa-tot b){color:#0b2257!important}
+body[data-tema=escuro] .ap-sl :is(.hb .lb){color:#1c2540!important}
+body[data-tema=escuro] .ap-sl :is(.hb .tr,.pbar){background:#e8eefb!important}
+body[data-tema=escuro] .ap-sl :is(.hb .hp,.c4-res span,.tiny,.muted){color:#8a93a6!important}
+body[data-tema=escuro] .ap-sl :is(.c4-res div,.seg2,.cal-g i,.kpi,.sl-i,.tb td,.tb th){background:#f4f7fd!important;border-color:#e3e9f5!important}
+body[data-tema=escuro] .ap-sl .cal-g i.cv{background:transparent!important}
+body[data-tema=escuro] .ap-sl .tb th{background:#eef3fd!important;color:#5b6478!important}body[data-tema=escuro] .ap-sl .tb td{color:#1c2540!important;background:#fff!important}
+body[data-tema=escuro] .ap-sl .c4-st em{color:#0b2257!important;background:transparent!important}body[data-tema=escuro] .ap-sl .c4-st em.ok{color:#4f7d0a!important}body[data-tema=escuro] .ap-sl :is(.colchart .cv,.gl span,.c4-x,.c4-x span){color:#5b6478!important}
+body[data-tema=escuro] .ap-capa .ap-tag{color:#dfe8ff!important;border-color:rgba(255,255,255,.3)!important;background:rgba(255,255,255,.1)!important}
+body[data-tema=escuro] .ap-sl .c4-g i{border-color:#eef1f7!important}body[data-tema=escuro] .ap-sl .colchart .gl{border-color:#eef1f7!important}body[data-tema=escuro] .ap-sl .c4-med span{background:#eef1f7!important;color:#5b6478!important}body[data-tema=escuro] .ap-sl .c4-meta span{background:#e7f6cf!important;color:#2f5a00!important}body[data-tema=escuro] .ap-sl .c4-col.sel,body[data-tema=escuro] .ap-sl .c4-col.hj{background:#f1f5fd!important}
+body[data-tema=escuro] :is(.lado,.fp-l button.at,.nov-ic,aside button.at,.st[style*='--az-cl']){color:#8fb0ff!important}body[data-tema=escuro] .info{color:#cfdcf7!important}
+body[data-tema=escuro] .rkx-r+.rkx-r{border-top-color:#1f2b45!important}body[data-tema=escuro] .rkx-r.top{background:linear-gradient(90deg,#2a2410,transparent 60%)!important}
+body[data-tema=escuro] .rkx-s{border-color:color-mix(in srgb,var(--k) 45%,transparent)!important;background:color-mix(in srgb,var(--k) 12%,transparent)!important}
 </style>
 </head>
 <body>
@@ -1245,7 +1327,7 @@ body[data-tema=escuro] .sl-x b{color:var(--tx)}body[data-tema=escuro] .sl-i:hove
    o servidor (Google Apps Script) confirma o recebimento.
    Perfis: LANÇADOR (só lança) e ADMINISTRADOR (vê tudo).
    ===================================================================== */
-const APP_VERSION='5.5.0';
+const APP_VERSION='5.5.2';
 const TURNOS=['A','B','C','ADM'];
 const PERFIS=['LANÇADOR','ADMINISTRADOR'];
 
@@ -1672,6 +1754,8 @@ function minhasMetasHTML(){
 
 /* ------------------------------ Novidades (histórico de versões) ------------------------------ */
 const CHANGELOG=[
+ {v:'5.5.2',data:'2026-12-12',itens:[['eye','Modo escuro revisado','Todas as telas conferidas no modo escuro: números, barras, botões, calendário, metas, ranking, pódio, listas e formulários com contraste certo. Os slides da apresentação continuam claros.']]},
+ {v:'5.5.1',data:'2026-12-12',itens:[['trophy','Ranking: Top 10','A classificação mostra o Top 10; “Ver todos” abre o restante. Linhas novas com iniciais, barra por documento, atingimento colorido e situação (Meta batida, Perto da meta, Em andamento, Abaixo).']]},
  {v:'5.5.0',data:'2026-12-12',itens:[
   ['download','PowerPoint no padrão Fagundes','O PowerPoint da reunião foi refeito no padrão das apresentações da Fagundes: capa com a foto dos caminhões, sumário, abertura de cada seção, painéis com o número em destaque, cartões de indicadores, próximos passos e encerramento.'],
   ['trophy','Ranking – Campeões da Prevenção','A tela de Ranking e o pódio ganharam o nome “Ranking – Campeões da Prevenção”.']]},
@@ -2101,7 +2185,7 @@ function vApresentacao(){
   <select class="mini" data-f="apEsc"><option value="">Todos os painéis</option><option value="atual" ${S.apEsc==='atual'?'selected':''}>Só o painel atual</option></select>
   <button class="btn sec sm" data-act="ap-tela">${ic('expand')} Tela cheia</button><button class="btn sm" data-act="imprimir" data-m="apres">${ic('printer')} Imprimir / PDF</button><button class="btn sm vd" data-act="ap-pptx">${ic('download')} PowerPoint</button></div>
  <div class="no-print">${filtrosHTML()}</div>
- <div class="ap-info no-print">${ic('info')} ${N} slides prontos para a reunião. Em <b>Tela cheia</b>, use as setas do teclado ou toque nas laterais para passar. Em <b>Imprimir / PDF</b>, escolha “Salvar como PDF” (paisagem): cada slide sai numa página. Em <b>PowerPoint</b>, baixe o arquivo .pptx com os gráficos editáveis.</div>
+ <div class="ap-info no-print">${ic('info')} <span>${N} slides prontos para a reunião. Em <b>Tela cheia</b>, use as setas do teclado ou toque nas laterais para passar. Em <b>Imprimir / PDF</b>, escolha “Salvar como PDF” (paisagem): cada slide sai numa página. Em <b>PowerPoint</b>, baixe o arquivo .pptx com os gráficos editáveis.</span></div>
  <div class="ap-sls">${capa}${corpo}</div>
  ${S.apTela?`<button class="ap-nav ap-pv" data-act="ap-ir" data-d="-1" aria-label="Anterior">${ic('back')}</button><button class="ap-nav ap-nx" data-act="ap-ir" data-d="1" aria-label="Próximo">${ic('right')}</button><button class="ap-x" data-act="ap-tela" aria-label="Sair da tela cheia">✕</button><div class="ap-pg">${(S.apIdx||0)+1} / ${N}</div>`:''}</div>`;}
 
@@ -2848,6 +2932,14 @@ function podioHTML(ordem,R,grupo){
     <div class="pc-d">${TIPOS_META.filter(t=>(+l.meta[t]||0)||(l.real[t]||0)).map(t=>{const r=l.real[t]||0,mt=+l.meta[t]||0;return `<span class="${mt&&r>=mt?'ok':''}">${DOCS[t].sigla} <b>${r}${mt?'/'+mt:''}</b></span>`;}).join('')}</div>
    </div>
    <div class="pc-step"><i class="pc-sh"></i><em>${l.pos}</em><small>${m[3]}</small></div></div>`;}).join('')}</div></div>`;}
+function rkLista(L){if(!L.length)return '<div class="muted" style="padding:16px">Ninguém com meta ou lançamento no período.</div>';
+ const st=at=>at==null?['sem meta','#97a1b9']:at>=100?['Meta batida','#1f8f3a']:at>=70?['Perto da meta','#c98a00']:at>=40?['Em andamento','#2552c0']:['Abaixo','#c93434'];
+ return `<div class="rkx">${CEL()?'':`<div class="rkx-h"><span>#</span><span>Colaborador</span><span>Lançamentos por documento</span><span>Atingimento da meta</span><span>Situação</span></div>`}
+ ${L.map(l=>{const [sl,sc]=st(l.at),at=Math.min(100,l.at||0);return `<div class="rkx-r${l.pos<=3?' top':''}"><span class="pos p${l.pos}">${l.pos}</span>
+  <div class="rkx-p"><span class="rkx-av" style="--k:${sc}">${iniciais(l.p.nome)}</span><div class="f1"><b>${h(nomeC(l.p.nome))}</b><small>${h(tc(l.p.funcao))} · Turno ${h(l.p.turno||'—')}${l.origem&&l.origem!=='—'?' · meta '+h(l.origem):''}</small></div></div>
+  <div class="rkx-d">${TIPOS_META.map(t=>{const r=l.real[t]||0,mt=+l.meta[t]||0,ok=mt&&r>=mt,pc=mt?Math.min(100,r/mt*100):0;return `<div class="rkx-c${ok?' ok':''}"><span class="rkx-sg">${DOCS[t].sigla}</span><b>${r}<i>${mt?'/'+mt:''}</i></b><em><u style="width:${pc}%"></u></em></div>`;}).join('')}</div>
+  <div class="rkx-a"><div class="rkx-bar"><u style="width:${at}%;background:${sc}"></u></div><span><b style="color:${sc}">${l.at==null?'—':fmtN(l.at,0)+'%'}</b> ${l.tot}${l.mt?'/'+l.mt:''}</span></div>
+  <span class="rkx-s" style="--k:${sc}">${sl}</span></div>`;}).join('')}</div>`;}
 function vRanking(){
  if(!S.central)return semDados();
  const RG=rkGrupos();if(S.rkGrp&&!RG[+S.rkGrp])S.rkGrp='';const R=rankData(S.rkPer,S.rkTurno,RG.length?(S.rkGrp||''):undefined),L=R.linhas,cm=L.filter(l=>l.mt),sm=cm.reduce((s,l)=>s+l.mt,0),sr=cm.reduce((s,l)=>s+l.mt*(l.at||0)/100,0);
@@ -2862,8 +2954,8 @@ function vRanking(){
  ${RG.length?`<div class="rk-tabs">${[['',rkNomeDemais,rankData(S.rkPer,S.rkTurno,'').linhas.length],...RG.map((g,i)=>[String(i),g.nome||('Grupo '+(i+1)),rankData(S.rkPer,S.rkTurno,String(i)).linhas.length])].map(([k,n,c])=>`<button class="${(S.rkGrp||'')===k?'on':''}" data-act="rk-grp" data-v="${k}">${ic('trophy')} ${h(n)} <small>${c}</small></button>`).join('')}<span class="tiny">Cada ranking compara só quem está nele</span></div>`:''}
  <div class="kpis">${kpi('target','Atingimento geral',sm?fmtN(sr/sm*100,0)+'%':'—',`${Math.round(sr)} de ${sm} lançamentos da meta`)}${kpi('trophy','Bateram a meta',bat,`de ${cm.length} colaborador(es) com meta`,'#1f8f3a')}${kpi('alert','Abaixo de 50%',baixo,'precisam de acompanhamento','#c93434',baixo?'var(--err)':'')}${kpi('doc','Lançamentos no período',L.reduce((s,l)=>s+l.tot,0),'')}</div>
  ${top.length?podioHTML(ordem,R,RG.length?(S.rkGrp?((RG[+S.rkGrp]||{}).nome||''):rkNomeDemais):''):''}
- <div class="grid-p"><div class="card c8 p0"><div class="ch-t" style="padding:14px 16px 0"><b>Classificação completa</b><span class="tiny">ordem: % da meta, depois total</span></div>${CEL()?`<div class="rkl">${L.map(l=>`<div class="rk-i"><span class="pos p${l.pos}">${l.pos}</span><div class="f1"><div class="mr2-t"><b>${h(nomeC(l.p.nome))}</b><em>${l.at==null?l.tot+' lanç.':fmtN(l.at,0)+'%'}</em></div><div class="pbar"><i style="width:${Math.min(100,l.at||0)}%;background:${(l.at||0)>=100?'var(--vd)':'var(--az)'}"></i></div><div class="tiny">${h(tc(l.p.funcao))} · Turno ${h(l.p.turno)} · ${l.tot}${l.mt?'/'+l.mt:''} lançamentos</div><div class="rk-d">${TIPOS_META.map(t=>{const r=l.real[t]||0,mt=+l.meta[t]||0;return `<span class="${mt&&r>=mt?'ok':''}">${DOCS[t].sigla} <b>${r}${mt?'/'+mt:''}</b></span>`;}).join('')}</div></div></div>`).join('')||'<div class="muted" style="padding:16px">Ninguém com meta ou lançamento no período.</div>'}</div></div>`:`<div class="tbw" style="max-height:none"><table class="tb rk"><tr><th>#</th><th>Colaborador</th>${TIPOS_META.map(t=>`<th class="n">${DOCS[t].sigla}</th>`).join('')}<th style="min-width:130px">Atingimento</th><th>Situação</th></tr>
-  ${L.map(l=>`<tr><td><span class="pos p${l.pos}">${l.pos}</span></td><td><b>${h(l.p.nome)}</b><div class="tiny">${h(l.p.funcao)} · Turno ${h(l.p.turno)} · meta ${h(l.origem)}</div></td>${TIPOS_META.map(t=>{const r=l.real[t]||0,mt=+l.meta[t]||0;return `<td class="n ${mt&&r>=mt?'okc':''}">${r}${mt?`<span class="tiny">/${mt}</span>`:''}</td>`;}).join('')}<td><div class="pbar"><i style="width:${Math.min(100,l.at||0)}%;background:${(l.at||0)>=100?'#1f8f3a':'#00379e'}"></i></div><div class="tiny"><b>${l.at==null?'—':fmtN(l.at,0)+'%'}</b> · ${l.tot}${l.mt?'/'+l.mt:''}</div></td><td>${sit(l.at)}</td></tr>`).join('')||'<tr><td colspan="8" class="muted" style="padding:20px">Ninguém com meta ou lançamento no período.</td></tr>'}</table></div></div>`}
+ <div class="grid-p"><div class="card c8 p0"><div class="ch-t" style="padding:14px 16px 0"><b>${S.rkTodos||L.length<=10?'Classificação completa':'Top 10'}</b><span class="tiny">${L.length} colaborador(es) · ordem: % da meta, depois total</span></div>${rkLista(S.rkTodos?L:L.slice(0,10))}
+  ${L.length>10?`<div class="rk-mais"><button class="btn ${S.rkTodos?'ghost':'sec'} sm" data-act="rk-todos">${S.rkTodos?`${ic('up')} Mostrar só o Top 10`:`${ic('down')} Ver todos os ${L.length} colaboradores`}</button>${S.rkTodos?'':`<span class="tiny">+ ${L.length-10} abaixo do Top 10</span>`}</div>`:''}</div>
  <div class="card c4"><div class="ch-t"><b>Ranking por turno</b><span class="tiny">% da meta da equipe</span></div>${chartBarrasH(Object.entries(turnos).map(([t,o])=>({l:'Turno '+t,v:Math.round(o.r/o.m*100),tip:`${Math.round(o.r)} de ${o.m} lançamentos da meta · ${o.n} pessoa(s)`})).sort((x,y)=>y.v-x.v),'#00379e',100)}
   <div class="info" style="margin-top:16px;margin-bottom:0;font-size:12.5px">O atingimento conta, em cada documento, no máximo a quantidade da meta (lançar 10 IPS não compensa 0 Inspeções). Semana = segunda a domingo. Mês = mês do calendário (dia 1 ao último dia).</div></div></div>`;}
 
@@ -3241,7 +3333,8 @@ const ACOES={
  'mt-add-p':()=>{const m=$('#mtPes').value;if(!m)return;const p=S.cadastro.find(x=>x.matricula===m),b=metaDe(p)||{sem:{},men:{}};S.metasEdit.pessoas[m]={sem:{...b.sem},men:{...b.men}};render();},
  'mt-rm':async el=>{if(!await confirmar('Remover esta meta?','Remover'))return;if(el.dataset.g==='gr')S.metasEdit.gr.splice(+el.dataset.k,1);else delete S.metasEdit[el.dataset.g][el.dataset.k];render();},
  'mt-sel':el=>{const f=el.dataset.f;S.mtSel=S.mtSel||[];S.mtSel=S.mtSel.includes(f)?S.mtSel.filter(x=>x!==f):[...S.mtSel,f];render();},
- 'rk-grp':el=>{S.rkGrp=el.dataset.v;render();},
+ 'rk-grp':el=>{S.rkGrp=el.dataset.v;S.rkTodos=false;render();},
+ 'rk-todos':()=>{S.rkTodos=!S.rkTodos;render();},
  'mt-sel-limpa':()=>{S.mtSel=[];render();},
  'mt-sel-sem':()=>{const E=S.metasEdit;S.mtSel=[...new Set(S.cadastro.filter(p=>p.ativo!==false).map(p=>String(p.funcao||'').toUpperCase()).filter(Boolean))].filter(f=>!E.gr.some(g=>g.f.includes(f)));if(!S.mtSel.length)toast('Todas as funções já têm meta','ok');render();},
  'mt-cria':()=>{const E=S.metasEdit,sel=(S.mtSel||[]).slice();if(!sel.length)return;const mov=sel.filter(f=>E.gr.some(g=>g.f.includes(f)));const base=E.gr.find(g=>g.f.includes(sel[0]))||E.padrao||{sem:{},men:{}};sel.forEach(f=>mtTira(E,f));E.gr.unshift({f:sel.sort(),sem:{...(base.sem||{})},men:{...(base.men||{})}});S.mtSel=[];render();toast(`Meta criada para ${sel.length} função(ões)${mov.length?' · '+mov.length+' saíram da meta anterior':''}. Preencha os números.`,'ok');},
